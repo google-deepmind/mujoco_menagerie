@@ -27,6 +27,9 @@ License](LICENSE).
 3. Manually edited the MJCF to extract common properties into the `<default>` section.
 4. Added actuators.
 5. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze.
+6. Updated the link inertials and the hip pitch range from the URDF at
+   [unitree_ros@34e7506](https://github.com/unitreerobotics/unitree_ros/blob/34e7506/robots/h1_description/urdf/h1.urdf)
+   (December 2025). Kinematics are unchanged.
 
 ## License
 
