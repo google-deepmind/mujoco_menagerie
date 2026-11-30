@@ -27,8 +27,10 @@ which Rainbow Robotics uses for its own simulator.
    PD law in your controller and write the result to `ctrl`.
 3. The limits are static. The real drives also derate torque with joint speed, which is not modeled here.
 4. Rotor inertia is modeled with `armature`, and joint friction with `frictionloss`.
-5. Collisions use a trunk mesh, primitives on the legs, and spheres on the feet. Foot contacts have higher
-   friction and priority, and `impratio` is raised to reduce slipping.
+5. Collisions use convex pieces cut from the visual meshes (trunk 15, thigh 2, calf 3, none on the hips) and spheres
+   on the feet. The pieces follow the real shape where the robot touches the world (belly, knees, shins down to the
+   foot), so a stair edge cannot catch between them. Shell contacts use friction 0.45 (metal and plastic); foot
+   contacts use hard-rubber values (friction 0.8) and take priority. `impratio` is raised to reduce slipping.
 6. The base has a `<freejoint/>`. Six body-fixed cameras (`BT0`–`BT3`, `FT0`, `RR0`) and joint position
    sensors are included.
 7. `scene.xml` includes the robot, with a textured groundplane, skybox, and haze.
