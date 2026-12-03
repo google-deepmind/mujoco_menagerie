@@ -43,6 +43,8 @@ DISPLAY_NAME_OVERRIDE = {
   'ufactory_xarm7/hand': 'xarm7 Gripper',
   'franka_fr3_v2/fr3v2': 'Franka Robotics FR3 v2',
   'robotiq_2f85_v4/2f85': 'Robotiq 2F-85 v4',
+  'dexmate_vega_1p/vega_1p': 'Dexmate Vega 1P (bare wrists)',
+  'dexmate_vega_1u/vega_1u': 'Dexmate Vega 1U (bare wrists)',
 }
 
 
@@ -146,6 +148,10 @@ MODEL_MAP = {
   'fanuc_crx5ia/crx5ia': ModelType.ARM,
   'franka_fr3_duo/fr3_duo': ModelType.DUAL_ARM,
   'dyna_taku/taku': ModelType.MOBILE_MANIPULATOR,
+  'dexmate_vega_1p/vega_1p_gripper': ModelType.MOBILE_MANIPULATOR,
+  'dexmate_vega_1p/vega_1p': ModelType.MOBILE_MANIPULATOR,
+  'dexmate_vega_1u/vega_1u_gripper': ModelType.DUAL_ARM,
+  'dexmate_vega_1u/vega_1u': ModelType.DUAL_ARM,
 }
 
 
@@ -166,6 +172,8 @@ PREVIEW_OVERRIDES = {
   'ms_human_700/MS-Human-700': 'ms_human_700/scene.xml',
   'rainbow_robotics_rby1/rby1a_1.2': 'rainbow_robotics_rby1/scene_rby1a_1.2.xml',
   'tetheria_aero_hand_open/right_hand': 'tetheria_aero_hand_open/scene_right.xml',
+  'dexmate_vega_1p/vega_1p': 'dexmate_vega_1p/scene_bare.xml',
+  'dexmate_vega_1u/vega_1u': 'dexmate_vega_1u/scene_bare.xml',
 }
 
 
