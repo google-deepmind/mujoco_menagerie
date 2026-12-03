@@ -1,6 +1,10 @@
-# Changelog – SO-ARM100 Description
+# Changelog – SO101 Description
 
 All notable changes to this model will be documented in this file.
+
+## [2026-11-29]
+
+- Add a `home` keyframe at the calibration zero pose (`qpos0`), which is contact-free and holds under gravity.
 
 ## [2026-09-27]
 
