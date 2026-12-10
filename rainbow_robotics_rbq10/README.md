@@ -42,10 +42,11 @@ All sources are from [RainbowRobotics/RBQ](https://github.com/RainbowRobotics/RB
    position `rbq.xml` uses.
 7. Added a `<freejoint/>` to the trunk, and extracted common properties into a `rbq10` default class.
 8. Copied from `rbq.xml`: joint `armature` and `frictionloss`, contact classes (`rigid` shell, `foot` rubber),
-   `<option>` values (with `integrator="implicitfast"` instead of `RK4`), the six body-fixed cameras, the `imu`
-   site, and the contact `<exclude>` pairs.
+   `<option>` values (with `integrator="implicitfast"` instead of `RK4`), the six body-fixed cameras (`BT0`–`BT3`,
+   `FT0`, `RR0`; placed directly on the trunk with their camera-body pose) and the `imu` site. Added a `track_cam`.
 9. Replaced the URDF's joint `actuatorfrcrange` with torque (`motor`) actuators with the same limits
-   (±100 Nm abduction and hip, ±150 Nm knee), and added joint, IMU and frame sensors.
+   (±100 Nm abduction and hip, ±150 Nm knee), and added joint position, velocity and actuator-force sensors for
+   the twelve joints, plus IMU (`framequat`, `gyro`, `accelerometer`) and frame position/velocity sensors on `imu`.
 10. Added the `home` keyframe and `scene.xml`.
 
 ## Model notes

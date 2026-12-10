@@ -28,12 +28,12 @@
         <geom type="mesh" contype="0" conaffinity="0" group="2"/>
       </default>
       <default class="collision">
-        <geom type="mesh" contype="1" conaffinity="1" group="3"/>
+        <geom type="mesh" group="3"/>
         <default class="rigid">
           <geom priority="3" condim="3" friction="0.45" solref="0.005 1"/>
         </default>
         <default class="foot">
-          <geom type="sphere" size="0.03" priority="4" condim="3" solref="0.005 1" friction="0.8 0.8 0.8"/>
+          <geom type="sphere" size="0.03" priority="4" condim="3" solref="0.005 1" friction="0.8"/>
         </default>
       </default>
     </default>
@@ -98,26 +98,20 @@
       <geom mesh="trunk_collision_12" class="rigid"/>
       <geom mesh="trunk_collision_13" class="rigid"/>
       <geom mesh="trunk_collision_14" class="rigid"/>
-      <camera name="track_cam" mode="track" target="trunk" pos="0 -2 1" euler="20 0 0"/>
+      <camera name="track_cam" mode="track" pos="0 -2 1" xyaxes="1 0 0 0 0.447 0.894"/>
       <site name="imu" pos="-0.0785 0 0.000984"/>
-      <body name="BT0_body" pos="0.364 0 -0.024919" quat="0 -0.1736482 0 0.9848078">
-        <camera name="BT0" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
-      </body>
-      <body name="BT1_body" pos="0.26097 0 -0.04582" quat="0 0.1218693 0 0.9925462">
-        <camera name="BT1" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
-      </body>
-      <body name="BT2_body" pos="-0.19515 0.0065 -0.0465" quat="0 0 0 1">
-        <camera name="BT2" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
-      </body>
-      <body name="BT3_body" pos="-0.352082 -0.000011 -0.018938" quat="0.9646162 -0.0136345 0.2583591 -0.0507958">
-        <camera name="BT3" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
-      </body>
-      <body name="FT0_body" pos="0.388031 -0.037500 0.037764" quat="0.5 0.5 -0.5 -0.5">
-        <camera name="FT0" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="384e-5 240e-5"/>
-      </body>
-      <body name="RR0_body" pos="-0.388031 0.037500 0.037764" quat="-0.5 -0.5 -0.5 -0.5">
-        <camera name="RR0" mode="fixed" focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="384e-5 240e-5"/>
-      </body>
+      <camera name="BT0" pos="0.364 0 -0.024919" quat="0 -0.1736482 0 0.9848078" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT1" pos="0.26097 0 -0.04582" quat="0 0.1218693 0 0.9925462" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT2" pos="-0.19515 0.0065 -0.0465" quat="0 0 0 1" focal="1.93e-3 1.93e-3" resolution="640 360"
+        sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT3" pos="-0.352082 -0.000011 -0.018938" quat="0.9646162 -0.0136345 0.2583591 -0.0507958"
+        focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="FT0" pos="0.388031 -0.037500 0.037764" quat="0.5 0.5 -0.5 -0.5" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="384e-5 240e-5"/>
+      <camera name="RR0" pos="-0.388031 0.037500 0.037764" quat="-0.5 -0.5 -0.5 -0.5" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="384e-5 240e-5"/>
       <body name="HR_hip" pos="-0.31218 -0.09 0">
         <inertial pos="0.027522 -0.01681 -0.00187" quat="-0.127029 0.686557 0.171516 0.695043" mass="3.66934"
           diaginertia="0.0121511 0.0107049 0.00618655"/>
@@ -228,21 +222,6 @@
       </body>
     </body>
   </worldbody>
-
-  <contact>
-    <exclude body1="trunk" body2="HR_thigh"/>
-    <exclude body1="trunk" body2="HR_calf"/>
-    <exclude body1="HR_hip" body2="HR_calf"/>
-    <exclude body1="trunk" body2="HL_thigh"/>
-    <exclude body1="trunk" body2="HL_calf"/>
-    <exclude body1="HL_hip" body2="HL_calf"/>
-    <exclude body1="trunk" body2="FR_thigh"/>
-    <exclude body1="trunk" body2="FR_calf"/>
-    <exclude body1="FR_hip" body2="FR_calf"/>
-    <exclude body1="trunk" body2="FL_thigh"/>
-    <exclude body1="trunk" body2="FL_calf"/>
-    <exclude body1="FL_hip" body2="FL_calf"/>
-  </contact>
 
   <actuator>
     <motor name="motor0_HRR" joint="joint0_HRR" class="right_abduction"/>
