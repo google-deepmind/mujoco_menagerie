@@ -88,23 +88,40 @@
   </custom>
   <!-- Joint user[0] stores the SDK joint speed limit in rad/s. -->
   <asset>
-    <mesh name="base" content_type="model/obj" file="base_collision.obj"/>
+    <mesh name="base_part_01" file="base_collision_part_01.obj"/>
+    <mesh name="base_part_02" file="base_collision_part_02.obj"/>
+    <mesh name="base_part_03" file="base_collision_part_03.obj"/>
     <mesh name="B_wheel_l2" content_type="model/obj" file="B_wheel_l2_collision.obj"/>
     <mesh name="wheel_l2" content_type="model/obj" file="wheel_l2_collision.obj"/>
     <mesh name="torso_l1" content_type="model/obj" file="torso_l1_collision.obj"/>
     <mesh name="torso_l2" content_type="model/obj" file="torso_l2_collision.obj"/>
-    <mesh name="torso_l3" content_type="model/obj" file="torso_l3_collision.obj"/>
-    <mesh name="head_l1" content_type="model/obj" file="head_l1_collision.obj"/>
+    <mesh name="torso_l3_part_01" file="torso_l3_collision_part_01.obj"/>
+    <mesh name="torso_l3_part_02" file="torso_l3_collision_part_02.obj"/>
+    <mesh name="torso_l3_part_03" file="torso_l3_collision_part_03.obj"/>
+    <mesh name="torso_l3_part_04" file="torso_l3_collision_part_04.obj"/>
+    <mesh name="torso_l3_part_05" file="torso_l3_collision_part_05.obj"/>
+    <mesh name="torso_l3_part_06" file="torso_l3_collision_part_06.obj"/>
+    <mesh name="torso_l3_part_07" file="torso_l3_collision_part_07.obj"/>
+    <mesh name="torso_l3_part_08" file="torso_l3_collision_part_08.obj"/>
+    <mesh name="torso_l3_part_09" file="torso_l3_collision_part_09.obj"/>
+    <mesh name="head_l1_part_01" file="head_l1_collision_part_01.obj"/>
+    <mesh name="head_l1_part_02" file="head_l1_collision_part_02.obj"/>
+    <mesh name="head_l1_part_03" file="head_l1_collision_part_03.obj"/>
     <mesh name="head_l2" content_type="model/obj" file="head_l2_collision.obj"/>
-    <mesh name="head_l3" content_type="model/obj" file="head_l3_collision.obj"/>
+    <mesh name="head_l3_part_01" file="head_l3_collision_part_01.obj"/>
+    <mesh name="head_l3_part_02" file="head_l3_collision_part_02.obj"/>
     <mesh name="L_arm_l1" content_type="model/obj" file="L_arm_l1_collision.obj"/>
     <mesh name="arm_l2" content_type="model/obj" file="arm_l2_collision.obj"/>
     <mesh name="arm_l3" content_type="model/obj" file="arm_l3_collision.obj"/>
     <mesh name="arm_l4" content_type="model/obj" file="arm_l4_collision.obj"/>
     <mesh name="arm_l5" content_type="model/obj" file="arm_l5_collision.obj"/>
     <mesh name="L_arm_l6" content_type="model/obj" file="L_arm_l6_collision.obj"/>
-    <mesh name="arm_l7" content_type="model/obj" file="arm_l7_collision.obj"/>
-    <mesh name="arm_l8" content_type="model/obj" file="arm_l8_collision.obj"/>
+    <mesh name="arm_l7_part_01" file="arm_l7_collision_part_01.obj"/>
+    <mesh name="arm_l7_part_02" file="arm_l7_collision_part_02.obj"/>
+    <mesh name="arm_l8_part_01" file="arm_l8_collision_part_01.obj"/>
+    <mesh name="arm_l8_part_02" file="arm_l8_collision_part_02.obj"/>
+    <mesh name="arm_l8_part_03" file="arm_l8_collision_part_03.obj"/>
+    <mesh name="arm_l8_part_04" file="arm_l8_collision_part_04.obj"/>
     <mesh name="R_arm_l1" content_type="model/obj" file="R_arm_l1_collision.obj"/>
     <mesh name="R_arm_l6" content_type="model/obj" file="R_arm_l6_collision.obj"/>
     <mesh name="B_wheel_l1__c0" file="B_wheel_l1_visual_0.obj" inertia="shell"/>
@@ -199,7 +216,9 @@
       <geom class="visual" material="m_7f7f7fff" mesh="base__c11"/>
       <geom class="visual" material="m_a0a0a0ff" mesh="base__c12"/>
       <geom class="visual" material="m_666666ff" mesh="base__c13"/>
-      <geom mesh="base" class="collision" rgba="1 1 1 0.3"/>
+      <geom mesh="base_part_01" class="collision" rgba="1 1 1 0.3"/>
+      <geom mesh="base_part_02" class="collision" rgba="1 1 1 0.3"/>
+      <geom mesh="base_part_03" class="collision" rgba="1 1 1 0.3"/>
       <geom class="visual" material="m_000000ff" mesh="back_lidar__c0" pos="-0.34 0 0.0985"
         quat="2.16623e-11 1.32679e-06 1 1.63268e-05"/>
       <geom class="visual" material="m_000000ff" mesh="front_lidar__c0" pos="0.306 0 0.287"
@@ -280,14 +299,24 @@
             <geom class="visual" material="m_ff0000ff" mesh="torso_l3__c4" pos="0 0.0775 0" quat="1 0 0 0"/>
             <geom class="visual" material="m_ffff00ff" mesh="torso_l3__c5" pos="0 0.0775 0" quat="1 0 0 0"/>
             <geom class="visual" material="m_f0f0f0ff" mesh="torso_l3__c6" pos="0 0.0775 0" quat="1 0 0 0"/>
-            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_01" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_02" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_03" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_04" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_05" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_06" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_07" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_08" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_09" class="collision" rgba="1 1 1 0.3"/>
             <body name="head_l1" gravcomp="1" pos="-0.13258 -0.0725 0.45928">
               <inertial pos="1.30097e-05 0.07221 -0.02629" quat="0.49923 0.501216 -0.500726 0.498824" mass="0.4378"
                 diaginertia="0.000510004 0.00043 0.000249996"/>
               <joint name="head_j1" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-1.483 1.483"
                 actuatorfrcrange="-6 6" class="head_j1"/>
               <geom class="visual" material="m_000000ff" mesh="head_l1__c0"/>
-              <geom mesh="head_l1" class="collision" rgba="1 1 1 0.3"/>
+              <geom mesh="head_l1_part_01" class="collision" rgba="1 1 1 0.3"/>
+              <geom mesh="head_l1_part_02" class="collision" rgba="1 1 1 0.3"/>
+              <geom mesh="head_l1_part_03" class="collision" rgba="1 1 1 0.3"/>
               <body name="head_l2" gravcomp="1" pos="0 0.0725 -0.0035">
                 <inertial pos="5.66105e-07 0.000244411 0.0303453" quat="0.716997 0.697076 -3.33576e-05 3.1669e-05"
                   mass="0.60772" diaginertia="0.000559127 0.00052 0.000330873"/>
@@ -304,7 +333,8 @@
                   <geom class="visual" material="m_040404ff" mesh="head_l3__c1"/>
                   <geom class="visual" material="m_ebebebff" mesh="head_l3__c2"/>
                   <geom class="visual" material="m_333333ff" mesh="head_l3__c3"/>
-                  <geom mesh="head_l3" class="collision" rgba="1 1 1 0.3"/>
+                  <geom mesh="head_l3_part_01" class="collision" rgba="1 1 1 0.3"/>
+                  <geom mesh="head_l3_part_02" class="collision" rgba="1 1 1 0.3"/>
                 </body>
               </body>
             </body>
@@ -359,9 +389,16 @@
                           <site name="L_attachment_site" pos="0.08577 0 -0.032"
                             quat="0.500003163397 -0.499996836603 0.49999999999 -0.49999999999" size="0.003"/>
                           <geom class="visual" material="m_ebebebff" mesh="arm_l7__c0"/>
-                          <geom mesh="arm_l7" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_01" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_02" class="collision" rgba="1 1 1 0.3"/>
                           <geom class="visual" material="m_8d9092ff" mesh="arm_l8__c0" pos="0.11597 0 -0.0319998"/>
-                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8" class="collision"
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_01" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_02" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_03" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_04" class="collision"
                             rgba="1 1 1 0.3"/>
                         </body>
                       </body>
@@ -422,9 +459,16 @@
                           <site name="R_attachment_site" pos="0.08577 0 -0.032"
                             quat="0.500003163397 0.499996836603 0.49999999999 0.49999999999" size="0.003"/>
                           <geom class="visual" material="m_ebebebff" mesh="arm_l7__c0"/>
-                          <geom mesh="arm_l7" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_01" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_02" class="collision" rgba="1 1 1 0.3"/>
                           <geom class="visual" material="m_8d9092ff" mesh="arm_l8__c0" pos="0.11597 0 -0.0319998"/>
-                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8" class="collision"
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_01" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_02" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_03" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_04" class="collision"
                             rgba="1 1 1 0.3"/>
                         </body>
                       </body>
