@@ -146,6 +146,8 @@ MODEL_MAP = {
   'fanuc_crx5ia/crx5ia': ModelType.ARM,
   'franka_fr3_duo/fr3_duo': ModelType.DUAL_ARM,
   'dyna_taku/taku': ModelType.MOBILE_MANIPULATOR,
+  'universal_robots_ur3e/ur3e': ModelType.ARM,
+  'universal_robots_ur20/ur20': ModelType.ARM,
 }
 
 
