@@ -1,0 +1,640 @@
+<mujoco model="vega_1p">
+  <compiler angle="radian" meshdir="assets"/>
+  <option integrator="implicitfast"/>
+  <default>
+    <default class="vega_1">
+      <site rgba="1 0 0 1" size="0.01" group="5"/>
+      <joint armature="0.01" frictionloss="0.1"/>
+      <position kp="200" dampratio="1" inheritrange="1"/>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" material="metal"/>
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh"/>
+      </default>
+      <default class="torso">
+        <joint user="0.9" armature="0.5" frictionloss="1.0"/>
+      </default>
+      <default class="steering">
+        <joint user="3" armature="0.02" frictionloss="0.1"/>
+        <position kp="130" kv="7"/>
+      </default>
+      <default class="wheel">
+        <joint armature="0.01" frictionloss="0.2" damping="0.1"/>
+      </default>
+      <default class="hand">
+        <joint armature="0.005" frictionloss="0.02"/>
+        <position kp="20"/>
+      </default>
+      <default class="lift">
+        <joint armature="0.5" frictionloss="10.0"/>
+        <position kp="50000"/>
+      </default>
+      <default class="drive">
+        <joint user="12" armature="0.3" frictionloss="0.12"/>
+      </default>
+    </default>
+    <default class="arm_j1_j2">
+      <joint user="2.4" armature="0.551" frictionloss="0.4"/>
+      <position kp="666" kv="39.9" timeconst="0.39" inheritrange="1"/>
+      <default class="arm_j1_j2_ff">
+        <general biastype="none" gear="0.29" ctrllimited="false"/>
+      </default>
+    </default>
+    <default class="arm_j3_j4">
+      <joint user="2.7" armature="0.19072" frictionloss="0.4"/>
+      <position kp="432" kv="28.3" timeconst="0.37" inheritrange="1"/>
+      <default class="arm_j3_j4_ff">
+        <general biastype="none" gear="0.38" ctrllimited="false"/>
+      </default>
+    </default>
+    <default class="arm_j5_j7">
+      <joint user="2.7" armature="0.07232" frictionloss="0.1"/>
+      <position kp="79" kv="6" timeconst="0.36" inheritrange="1"/>
+      <default class="arm_j5_j7_ff">
+        <general biastype="none" gear="0.28" ctrllimited="false"/>
+      </default>
+    </default>
+    <default class="head_j1_j3">
+      <joint user="3.2" armature="0.0018"/>
+      <position kp="400" kv="4.5" timeconst="0.195" inheritrange="1" delay="0.019" nsample="64"/>
+      <general actearly="true"/>
+      <default class="head_j1">
+        <joint frictionloss="0.10"/>
+      </default>
+      <default class="head_j3">
+        <joint frictionloss="0"/>
+      </default>
+    </default>
+    <default class="head_j2">
+      <joint user="3.2" armature="0.000125" frictionloss="0.20"/>
+      <position kp="50" kv="1.6" timeconst="0.000001" inheritrange="1" delay="0.019" nsample="64"/>
+      <general actearly="true"/>
+    </default>
+    <default class="wheel_tread_speed">
+      <!-- Torque = 10 * (tread speed / 0.0872 m - transmission speed).
+           The original +/-12 rad/s target limit is +/-1.0464 m/s. -->
+      <general gainprm="114.6788990825688" biastype="affine" biasprm="0 0 -10" ctrlrange="-1.0464 1.0464"
+        forcerange="-16 16"/>
+    </default>
+  </default>
+  <custom>
+    <!-- Signed velocity feedforward, in seconds, for J1&#8211;J7 on either arm. -->
+    <numeric name="arm_velocity_feedforward_s" data="0.29 0.29 0.38 0.38 0.28 0.28 0.28"/>
+    <tuple name="wheel_tread_speed_inputs">
+      <element objtype="actuator" objname="L_wheel_j2_drive"/>
+      <element objtype="actuator" objname="R_wheel_j2_drive"/>
+    </tuple>
+  </custom>
+  <!-- Joint user[0] stores the SDK joint speed limit in rad/s. -->
+  <asset>
+    <mesh name="base_part_01" file="base_collision_part_01.obj"/>
+    <mesh name="base_part_02" file="base_collision_part_02.obj"/>
+    <mesh name="base_part_03" file="base_collision_part_03.obj"/>
+    <mesh name="B_wheel_l2" content_type="model/obj" file="B_wheel_l2_collision.obj"/>
+    <mesh name="wheel_l2" content_type="model/obj" file="wheel_l2_collision.obj"/>
+    <mesh name="torso_l1" content_type="model/obj" file="torso_l1_collision.obj"/>
+    <mesh name="torso_l2" content_type="model/obj" file="torso_l2_collision.obj"/>
+    <mesh name="torso_l3_part_01" file="torso_l3_collision_part_01.obj"/>
+    <mesh name="torso_l3_part_02" file="torso_l3_collision_part_02.obj"/>
+    <mesh name="torso_l3_part_03" file="torso_l3_collision_part_03.obj"/>
+    <mesh name="torso_l3_part_04" file="torso_l3_collision_part_04.obj"/>
+    <mesh name="torso_l3_part_05" file="torso_l3_collision_part_05.obj"/>
+    <mesh name="torso_l3_part_06" file="torso_l3_collision_part_06.obj"/>
+    <mesh name="torso_l3_part_07" file="torso_l3_collision_part_07.obj"/>
+    <mesh name="torso_l3_part_08" file="torso_l3_collision_part_08.obj"/>
+    <mesh name="torso_l3_part_09" file="torso_l3_collision_part_09.obj"/>
+    <mesh name="head_l1_part_01" file="head_l1_collision_part_01.obj"/>
+    <mesh name="head_l1_part_02" file="head_l1_collision_part_02.obj"/>
+    <mesh name="head_l1_part_03" file="head_l1_collision_part_03.obj"/>
+    <mesh name="head_l2" content_type="model/obj" file="head_l2_collision.obj"/>
+    <mesh name="head_l3_part_01" file="head_l3_collision_part_01.obj"/>
+    <mesh name="head_l3_part_02" file="head_l3_collision_part_02.obj"/>
+    <mesh name="L_arm_l1" content_type="model/obj" file="L_arm_l1_collision.obj"/>
+    <mesh name="arm_l2" content_type="model/obj" file="arm_l2_collision.obj"/>
+    <mesh name="arm_l3" content_type="model/obj" file="arm_l3_collision.obj"/>
+    <mesh name="arm_l4" content_type="model/obj" file="arm_l4_collision.obj"/>
+    <mesh name="arm_l5" content_type="model/obj" file="arm_l5_collision.obj"/>
+    <mesh name="L_arm_l6" content_type="model/obj" file="L_arm_l6_collision.obj"/>
+    <mesh name="arm_l7_part_01" file="arm_l7_collision_part_01.obj"/>
+    <mesh name="arm_l7_part_02" file="arm_l7_collision_part_02.obj"/>
+    <mesh name="arm_l8_part_01" file="arm_l8_collision_part_01.obj"/>
+    <mesh name="arm_l8_part_02" file="arm_l8_collision_part_02.obj"/>
+    <mesh name="arm_l8_part_03" file="arm_l8_collision_part_03.obj"/>
+    <mesh name="arm_l8_part_04" file="arm_l8_collision_part_04.obj"/>
+    <mesh name="R_arm_l1" content_type="model/obj" file="R_arm_l1_collision.obj"/>
+    <mesh name="R_arm_l6" content_type="model/obj" file="R_arm_l6_collision.obj"/>
+    <mesh name="B_wheel_l1__c0" file="B_wheel_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="B_wheel_l2__c0" file="B_wheel_l2_visual_0.obj" inertia="shell"/>
+    <mesh name="B_wheel_l2__c1" file="B_wheel_l2_visual_1.obj" inertia="shell"/>
+    <mesh name="L_arm_l1__c0" file="L_arm_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="L_arm_l6__c0" file="L_arm_l6_visual_0.obj" inertia="shell"/>
+    <mesh name="R_arm_l1__c0" file="R_arm_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="R_arm_l6__c0" file="R_arm_l6_visual_0.obj" inertia="shell"/>
+    <mesh name="arm_l2__c0" file="arm_l2_visual_0.obj" inertia="shell"/>
+    <mesh name="arm_l3__c0" file="arm_l3_visual_0.obj" inertia="shell"/>
+    <mesh name="arm_l4__c0" file="arm_l4_visual_0.obj" inertia="shell"/>
+    <mesh name="arm_l5__c0" file="arm_l5_visual_0.obj" inertia="shell"/>
+    <mesh name="arm_l7__c0" file="arm_l7_visual_0.obj" inertia="shell"/>
+    <mesh name="base_cam__c0" file="base_cam_visual_0.obj" inertia="shell"/>
+    <mesh name="head_l1__c0" file="head_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="head_l2__c0" file="head_l2_visual_0.obj" inertia="shell"/>
+    <mesh name="head_l3__c0" file="head_l3_visual_0.obj" inertia="shell"/>
+    <mesh name="head_l3__c1" file="head_l3_visual_1.obj" inertia="shell"/>
+    <mesh name="head_l3__c2" file="head_l3_visual_2.obj" inertia="shell"/>
+    <mesh name="head_l3__c3" file="head_l3_visual_3.obj" inertia="shell"/>
+    <mesh name="torso_l1__c0" file="torso_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="torso_l2__c0" file="torso_l2_visual_0.obj" inertia="shell"/>
+    <mesh name="torso_l2__c1" file="torso_l2_visual_1.obj" inertia="shell"/>
+    <mesh name="wheel_l1__c0" file="wheel_l1_visual_0.obj" inertia="shell"/>
+    <mesh name="wheel_l2__c0" file="wheel_l2_visual_0.obj" inertia="shell"/>
+    <mesh name="wheel_l2__c1" file="wheel_l2_visual_1.obj" inertia="shell"/>
+    <mesh name="arm_l8__c0" file="arm_l8_visual_0.obj" inertia="shell"/>
+    <mesh name="back_lidar__c0" file="back_lidar_visual_0.obj" inertia="shell"/>
+    <mesh name="base__c0" file="base_visual_0.obj" inertia="shell"/>
+    <mesh name="base__c1" file="base_visual_1.obj" inertia="shell"/>
+    <mesh name="base__c2" file="base_visual_2.obj" inertia="shell"/>
+    <mesh name="base__c3" file="base_visual_3.obj" inertia="shell"/>
+    <mesh name="base__c4" file="base_visual_4.obj" inertia="shell"/>
+    <mesh name="base__c5" file="base_visual_5.obj" inertia="shell"/>
+    <mesh name="base__c6" file="base_visual_6.obj" inertia="shell"/>
+    <mesh name="base__c7" file="base_visual_7.obj" inertia="shell"/>
+    <mesh name="base__c8" file="base_visual_8.obj" inertia="shell"/>
+    <mesh name="base__c9" file="base_visual_9.obj" inertia="shell"/>
+    <mesh name="base__c10" file="base_visual_10.obj" inertia="shell"/>
+    <mesh name="base__c11" file="base_visual_11.obj" inertia="shell"/>
+    <mesh name="base__c12" file="base_visual_12.obj" inertia="shell"/>
+    <mesh name="base__c13" file="base_visual_13.obj" inertia="shell"/>
+    <mesh name="front_lidar__c0" file="front_lidar_visual_0.obj" inertia="shell"/>
+    <mesh name="torso_l3__c0" file="torso_l3_visual_0.obj" inertia="shell"/>
+    <mesh name="torso_l3__c1" file="torso_l3_visual_1.obj" inertia="shell"/>
+    <mesh name="torso_l3__c2" file="torso_l3_visual_2.obj" inertia="shell"/>
+    <mesh name="torso_l3__c3" file="torso_l3_visual_3.obj" inertia="shell"/>
+    <mesh name="torso_l3__c4" file="torso_l3_visual_4.obj" inertia="shell"/>
+    <mesh name="torso_l3__c5" file="torso_l3_visual_5.obj" inertia="shell"/>
+    <mesh name="torso_l3__c6" file="torso_l3_visual_6.obj" inertia="shell"/>
+    <material name="metal" rgba="0.6 0.6 0.62 1" specular="0.8" shininess="0.6"/>
+    <material name="m_000000ff" rgba="0.0000 0.0000 0.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_c0c0c0ff" rgba="0.7529 0.7529 0.7529 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_ebebebff" rgba="0.9216 0.9216 0.9216 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_040404ff" rgba="0.0157 0.0157 0.0157 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_333333ff" rgba="0.2000 0.2000 0.2000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_ccccccff" rgba="0.8000 0.8000 0.8000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_8d9092ff" rgba="0.5529 0.5647 0.5725 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_99d4b2ff" rgba="0.6000 0.8314 0.6980 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_ff0000ff" rgba="1.0000 0.0000 0.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_49a954ff" rgba="0.2863 0.6627 0.3294 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_aab2c4ff" rgba="0.6667 0.6980 0.7686 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_cad1eeff" rgba="0.7922 0.8196 0.9333 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_898989ff" rgba="0.5373 0.5373 0.5373 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_00ff00ff" rgba="0.0000 1.0000 0.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_0000ffff" rgba="0.0000 0.0000 1.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_ffff00ff" rgba="1.0000 1.0000 0.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_7f7f7fff" rgba="0.4980 0.4980 0.4980 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_a0a0a0ff" rgba="0.6275 0.6275 0.6275 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_666666ff" rgba="0.4000 0.4000 0.4000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_dde8ffff" rgba="0.8667 0.9098 1.0000 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_e5eaedff" rgba="0.8980 0.9176 0.9294 1.0000" specular="0.3" shininess="0.25"/>
+    <material name="m_f0f0f0ff" rgba="0.9412 0.9412 0.9412 1.0000" specular="0.3" shininess="0.25"/>
+  </asset>
+  <worldbody>
+    <body name="base" childclass="vega_1" pos="0 0 0.0547">
+      <inertial pos="0.0136729 0.00141731 0.114084" quat="0.0101594 0.670727 -0.0191359 0.741388" mass="88.6025"
+        diaginertia="1.82535 1.07762 1.00984"/>
+      <joint name="floating_base" type="free" frictionloss="0" armature="0"/>
+      <geom class="visual" material="m_ebebebff" mesh="base__c0"/>
+      <geom class="visual" material="m_000000ff" mesh="base__c1"/>
+      <geom class="visual" material="m_99d4b2ff" mesh="base__c2"/>
+      <geom class="visual" material="m_ff0000ff" mesh="base__c3"/>
+      <geom class="visual" material="m_49a954ff" mesh="base__c4"/>
+      <geom class="visual" material="m_aab2c4ff" mesh="base__c5"/>
+      <geom class="visual" material="m_cad1eeff" mesh="base__c6"/>
+      <geom class="visual" material="m_898989ff" mesh="base__c7"/>
+      <geom class="visual" material="m_00ff00ff" mesh="base__c8"/>
+      <geom class="visual" material="m_0000ffff" mesh="base__c9"/>
+      <geom class="visual" material="m_ffff00ff" mesh="base__c10"/>
+      <geom class="visual" material="m_7f7f7fff" mesh="base__c11"/>
+      <geom class="visual" material="m_a0a0a0ff" mesh="base__c12"/>
+      <geom class="visual" material="m_666666ff" mesh="base__c13"/>
+      <geom mesh="base_part_01" class="collision" rgba="1 1 1 0.3"/>
+      <geom mesh="base_part_02" class="collision" rgba="1 1 1 0.3"/>
+      <geom mesh="base_part_03" class="collision" rgba="1 1 1 0.3"/>
+      <geom class="visual" material="m_000000ff" mesh="back_lidar__c0" pos="-0.34 0 0.0985"
+        quat="2.16623e-11 1.32679e-06 1 1.63268e-05"/>
+      <geom class="visual" material="m_000000ff" mesh="front_lidar__c0" pos="0.306 0 0.287"
+        quat="0.664469 -0.241835 0.241833 -0.664465"/>
+      <geom class="visual" material="m_000000ff" mesh="base_cam__c0" pos="0.02 0.2673 0.208"
+        quat="0.707105 0 0 0.707108"/>
+      <geom class="visual" material="m_000000ff" mesh="base_cam__c0" pos="0.02 -0.2673 0.208"
+        quat="0.707105 0 0 -0.707108"/>
+      <geom class="visual" material="m_000000ff" mesh="base_cam__c0" pos="0.3373 0 0.208"/>
+      <geom class="visual" material="m_000000ff" mesh="base_cam__c0" pos="-0.3303 0 0.176" quat="-3.67321e-06 0 0 1"/>
+      <body name="B_wheel_l1" pos="-0.265 0 0.044">
+        <inertial pos="-0.00642 0.00016 -0.01986" quat="0.0202119 0.447659 -0.0101508 0.893918" mass="0.2"
+          diaginertia="0.000147405 0.000109585 0.00010001"/>
+        <joint name="B_wheel_j1" pos="0 0 0" axis="0 0 -1" class="wheel"/>
+        <geom class="visual" material="m_000000ff" mesh="B_wheel_l1__c0"/>
+        <body name="B_wheel_l2" pos="-0.03329 0.01652 -0.058">
+          <inertial pos="-0.00068 -0.01498 0" quat="0.51202 0.51202 0.487684 0.487684" mass="0.3"
+            diaginertia="0.000220304 0.0001343 0.000134296"/>
+          <joint name="B_wheel_j2" pos="0 0 0" axis="0.04517 0.998979 0" class="wheel"/>
+          <geom class="visual" material="m_c0c0c0ff" mesh="B_wheel_l2__c0"/>
+          <geom class="visual" material="m_000000ff" mesh="B_wheel_l2__c1"/>
+          <geom mesh="B_wheel_l2" class="collision" rgba="1 1 1 0.3"/>
+        </body>
+      </body>
+      <body name="R_wheel_l1" pos="0.185 -0.225 0.133">
+        <inertial pos="7.45834e-05 0.03713 -0.03504" quat="0.676998 0.192051 -0.192355 0.683952" mass="0.358"
+          diaginertia="0.00070959 0.000663998 0.000220412"/>
+        <joint name="R_wheel_j1" pos="0 0 0" axis="0 0 -1" range="-2.722 2.722" actuatorfrcrange="-6 6"
+          class="steering"/>
+        <geom class="visual" material="m_000000ff" mesh="wheel_l1__c0" quat="1.32679e-06 0 0 1"/>
+        <body name="R_wheel_l2" pos="0 0.0395 -0.1005">
+          <inertial pos="0 -0.03937 0" quat="0.707107 0 0 0.707107" mass="3.7" diaginertia="0.01139 0.00676 0.00676"/>
+          <joint name="R_wheel_j2" pos="0 0 0" axis="0 -1 0" actuatorfrcrange="-16 16" class="drive"/>
+          <geom class="visual" material="m_000000ff" mesh="wheel_l2__c0" quat="1.32679e-06 0 0 1"/>
+          <geom class="visual" material="m_ccccccff" mesh="wheel_l2__c1" quat="1.32679e-06 0 0 1"/>
+          <geom quat="1.32679e-06 0 0 1" mesh="wheel_l2" class="collision" rgba="1 1 1 0.3" condim="4"
+            friction="1 0.0105 0.0001"/>
+        </body>
+      </body>
+      <body name="L_wheel_l1" pos="0.185 0.225 0.133">
+        <inertial pos="-7.45834e-05 -0.03713 -0.03504" quat="0.676998 -0.192051 0.192355 0.683952" mass="0.358"
+          diaginertia="0.00070959 0.000663998 0.000220412"/>
+        <joint name="L_wheel_j1" pos="0 0 0" axis="0 0 -1" range="-2.722 2.722" actuatorfrcrange="-6 6"
+          class="steering"/>
+        <geom class="visual" material="m_000000ff" mesh="wheel_l1__c0"/>
+        <body name="L_wheel_l2" pos="0 -0.0395 -0.1005">
+          <inertial pos="0 0.03937 0" quat="0.707107 0 0 0.707107" mass="3.7" diaginertia="0.01139 0.00676 0.00676"/>
+          <joint name="L_wheel_j2" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-16 16" class="drive"/>
+          <geom class="visual" material="m_000000ff" mesh="wheel_l2__c0"/>
+          <geom class="visual" material="m_ccccccff" mesh="wheel_l2__c1"/>
+          <geom mesh="wheel_l2" class="collision" rgba="1 1 1 0.3" condim="4" friction="1 0.0105 0.0001"/>
+        </body>
+      </body>
+      <body name="torso_l1" gravcomp="1" pos="-0.235 0 0.248">
+        <inertial pos="0.17657 -1e-05 0.03662" quat="8.52475e-05 0.631434 0.000103101 0.775429" mass="8.83234"
+          diaginertia="0.22175 0.21403 0.02657"/>
+        <joint name="torso_j1" actuatorgravcomp="true" pos="0 0 0" axis="0 -1 0" range="0 1.57"
+          actuatorfrcrange="-700 700" armature="18.492139" class="torso"/>
+        <geom class="visual" material="m_ebebebff" mesh="torso_l1__c0" pos="0 0.08 0" quat="1 0 0 0"/>
+        <geom pos="0 0.08 0" quat="1 0 0 0" mesh="torso_l1" class="collision" rgba="1 1 1 0.3"/>
+        <body name="torso_l2" gravcomp="1" pos="0.396 0 0.082">
+          <inertial pos="-0.19819 -0.00173 0.04732" quat="0.444751 0.548859 0.548642 0.447149" mass="14.5893"
+            diaginertia="0.424652 0.408232 0.0399757"/>
+          <joint name="torso_j2" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="0 3.141"
+            actuatorfrcrange="-380 380" armature="11.4997" class="torso"/>
+          <geom class="visual" material="m_ebebebff" mesh="torso_l2__c0" pos="0 0.02 0" quat="1 0 0 0"/>
+          <geom class="visual" material="m_000000ff" mesh="torso_l2__c1" pos="0 0.02 0" quat="1 0 0 0"/>
+          <geom pos="0 0.02 0" quat="1 0 0 0" mesh="torso_l2" class="collision" rgba="1 1 1 0.3"/>
+          <body name="torso_l3" gravcomp="1" pos="-0.40718 0 0.09764">
+            <inertial pos="-0.05642 -0.0018 0.25693" quat="0.99642 0.00567415 -0.0841979 -0.00508814" mass="5.32886"
+              diaginertia="0.114008 0.104938 0.0246747"/>
+            <joint name="torso_j3" actuatorgravcomp="true" pos="0 0 0" axis="0 -1 0" range="-1.57 1.57"
+              actuatorfrcrange="-380 380" armature="11.4997" class="torso"/>
+            <geom class="visual" material="m_ebebebff" mesh="torso_l3__c0" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_dde8ffff" mesh="torso_l3__c1" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_e5eaedff" mesh="torso_l3__c2" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_00ff00ff" mesh="torso_l3__c3" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_ff0000ff" mesh="torso_l3__c4" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_ffff00ff" mesh="torso_l3__c5" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom class="visual" material="m_f0f0f0ff" mesh="torso_l3__c6" pos="0 0.0775 0" quat="1 0 0 0"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_01" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_02" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_03" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_04" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_05" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_06" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_07" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_08" class="collision" rgba="1 1 1 0.3"/>
+            <geom pos="0 0.0775 0" quat="1 0 0 0" mesh="torso_l3_part_09" class="collision" rgba="1 1 1 0.3"/>
+            <body name="head_l1" gravcomp="1" pos="-0.13258 -0.0725 0.45928">
+              <inertial pos="1.30097e-05 0.07221 -0.02629" quat="0.49923 0.501216 -0.500726 0.498824" mass="0.4378"
+                diaginertia="0.000510004 0.00043 0.000249996"/>
+              <joint name="head_j1" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-1.483 1.483"
+                actuatorfrcrange="-6 6" class="head_j1"/>
+              <geom class="visual" material="m_000000ff" mesh="head_l1__c0"/>
+              <geom mesh="head_l1_part_01" class="collision" rgba="1 1 1 0.3"/>
+              <geom mesh="head_l1_part_02" class="collision" rgba="1 1 1 0.3"/>
+              <geom mesh="head_l1_part_03" class="collision" rgba="1 1 1 0.3"/>
+              <body name="head_l2" gravcomp="1" pos="0 0.0725 -0.0035">
+                <inertial pos="5.66105e-07 0.000244411 0.0303453" quat="0.716997 0.697076 -3.33576e-05 3.1669e-05"
+                  mass="0.60772" diaginertia="0.000559127 0.00052 0.000330873"/>
+                <joint name="head_j2" actuatorgravcomp="true" pos="0 0 0" axis="0 0 1" range="-2.792 2.792"
+                  actuatorfrcrange="-2.5 2.5" class="head_j2"/>
+                <geom class="visual" material="m_000000ff" mesh="head_l2__c0"/>
+                <geom mesh="head_l2" class="collision" rgba="1 1 1 0.3"/>
+                <body name="head_l3" gravcomp="1" pos="0 0.002 0.0495">
+                  <inertial pos="0.00816 -0.00315 0.03745" quat="0.696552 0.711501 0.0644306 -0.0665663" mass="0.63278"
+                    diaginertia="0.00083183 0.00077837 0.0003398"/>
+                  <joint name="head_j3" actuatorgravcomp="true" pos="0 0 0" axis="0 -1 0" range="-1.378 1.483"
+                    actuatorfrcrange="-6 6" class="head_j3"/>
+                  <geom class="visual" material="m_000000ff" mesh="head_l3__c0"/>
+                  <geom class="visual" material="m_040404ff" mesh="head_l3__c1"/>
+                  <geom class="visual" material="m_ebebebff" mesh="head_l3__c2"/>
+                  <geom class="visual" material="m_333333ff" mesh="head_l3__c3"/>
+                  <geom mesh="head_l3_part_01" class="collision" rgba="1 1 1 0.3"/>
+                  <geom mesh="head_l3_part_02" class="collision" rgba="1 1 1 0.3"/>
+                </body>
+              </body>
+            </body>
+            <body name="L_arm_l1" gravcomp="1" pos="-0.05908 0.16946 0.44528">
+              <inertial pos="0.0285 0.05287 0.00576" quat="-0.255121 0.630514 0.198529 0.705656" mass="1.41351"
+                diaginertia="0.00213118 0.00208636 0.00143245"/>
+              <joint name="L_arm_j1" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-3.071 3.071"
+                actuatorfrcrange="-150 150" class="arm_j1_j2"/>
+              <geom class="visual" material="m_ebebebff" mesh="L_arm_l1__c0"/>
+              <geom mesh="L_arm_l1" class="collision" rgba="1 1 1 0.3"/>
+              <body name="L_arm_l2" gravcomp="1" pos="0.04 0.06 0.0454">
+                <inertial pos="0.08194 -1.45468e-06 -0.04058" quat="0.457673 0.539062 0.538618 0.458081" mass="1.40594"
+                  diaginertia="0.00441 0.00418705 0.00161295"/>
+                <joint name="L_arm_j2" actuatorgravcomp="true" pos="0 0 0" axis="0 0 1" range="-0.453 1.553"
+                  actuatorfrcrange="-150 150" class="arm_j1_j2"/>
+                <geom class="visual" material="m_ebebebff" mesh="arm_l2__c0"/>
+                <geom mesh="arm_l2" class="collision" rgba="1 1 1 0.3"/>
+                <body name="L_arm_l3" gravcomp="1" pos="0.1644 0 -0.043">
+                  <inertial pos="0.07978 0.00403 0.0398" quat="0.624128 0.310071 0.356645 0.622193" mass="1.16094"
+                    diaginertia="0.00337779 0.00326218 0.00100003"/>
+                  <joint name="L_arm_j3" actuatorgravcomp="true" pos="0 0 0" axis="1 0 0" range="-3.071 3.071"
+                    actuatorfrcrange="-80 80" class="arm_j3_j4"/>
+                  <geom class="visual" material="m_ebebebff" mesh="arm_l3__c0"/>
+                  <geom mesh="arm_l3" class="collision" rgba="1 1 1 0.3"/>
+                  <body name="L_arm_l4" gravcomp="1" pos="0.113 0.0433 0.06">
+                    <inertial pos="0.09219 -0.03791 -0.02953" quat="0.511272 0.518486 0.586576 0.354544" mass="0.93204"
+                      diaginertia="0.00309063 0.00282456 0.000884815"/>
+                    <joint name="L_arm_j4" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-3.071 0.244"
+                      actuatorfrcrange="-80 80" class="arm_j3_j4"/>
+                    <geom class="visual" material="m_ebebebff" mesh="arm_l4__c0"/>
+                    <geom mesh="arm_l4" class="collision" rgba="1 1 1 0.3"/>
+                    <body name="L_arm_l5" gravcomp="1" pos="0.1938 -0.0434 -0.04">
+                      <inertial pos="0.06497 -0.00266 1.20027e-05" quat="0.506 0.506108 0.493368 0.494375"
+                        mass="0.64582" diaginertia="0.000560131 0.00052 0.000339869"/>
+                      <joint name="L_arm_j5" actuatorgravcomp="true" pos="0 0 0" axis="1 0 0" range="-3.071 3.071"
+                        actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                      <geom class="visual" material="m_ebebebff" mesh="arm_l5__c0"/>
+                      <geom mesh="arm_l5" class="collision" rgba="1 1 1 0.3"/>
+                      <body name="L_arm_l6" gravcomp="1" pos="0.0762 0.0319 0">
+                        <inertial pos="0.05526 -0.02615 -0.00267" quat="0.570723 0.57676 0.421305 0.405123"
+                          mass="0.5542" diaginertia="0.000436354 0.000380033 0.000273612"/>
+                        <joint name="L_arm_j6" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-1.396 1.396"
+                          actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                        <geom class="visual" material="m_ebebebff" mesh="L_arm_l6__c0"/>
+                        <geom mesh="L_arm_l6" class="collision" rgba="1 1 1 0.3"/>
+                        <body name="L_arm_l7" gravcomp="1" pos="0.065 -0.032 0.0319">
+                          <inertial pos="0.0204696 -0.00130338 -0.000782977"
+                            quat="0.932061 -0.017753 -0.336616 0.132804" mass="0.43802"
+                            diaginertia="0.001197 0.00116484 0.000240067"/>
+                          <joint name="L_arm_j7" actuatorgravcomp="true" pos="0 0 0" axis="0 0 1" range="-1.378 1.117"
+                            actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                          <site name="L_attachment_site" pos="0.08577 0 -0.032"
+                            quat="0.500003163397 -0.499996836603 0.49999999999 -0.49999999999" size="0.003"/>
+                          <geom class="visual" material="m_ebebebff" mesh="arm_l7__c0"/>
+                          <geom mesh="arm_l7_part_01" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_02" class="collision" rgba="1 1 1 0.3"/>
+                          <geom class="visual" material="m_8d9092ff" mesh="arm_l8__c0" pos="0.11597 0 -0.0319998"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_01" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_02" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_03" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_04" class="collision"
+                            rgba="1 1 1 0.3"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R_arm_l1" gravcomp="1" pos="-0.05908 -0.16946 0.44528">
+              <inertial pos="0.02833 -0.05 0.0054" quat="0.277085 0.637454 -0.224529 0.682981" mass="1.42401"
+                diaginertia="0.0020254 0.00190692 0.00133768"/>
+              <joint name="R_arm_j1" actuatorgravcomp="true" pos="0 0 0" axis="0 -1 0" range="-3.071 3.071"
+                actuatorfrcrange="-150 150" class="arm_j1_j2"/>
+              <geom class="visual" material="m_ebebebff" mesh="R_arm_l1__c0"/>
+              <geom mesh="R_arm_l1" class="collision" rgba="1 1 1 0.3"/>
+              <body name="R_arm_l2" gravcomp="1" pos="0.04 -0.06 0.0454">
+                <inertial pos="0.08749 -1.34526e-06 -0.04135" quat="0.457673 0.539062 0.538618 0.458081" mass="1.40595"
+                  diaginertia="0.00441 0.00418705 0.00161295"/>
+                <joint name="R_arm_j2" actuatorgravcomp="true" pos="0 0 0" axis="0 0 1" range="-1.553 0.453"
+                  actuatorfrcrange="-150 150" class="arm_j1_j2"/>
+                <geom class="visual" material="m_ebebebff" mesh="arm_l2__c0"/>
+                <geom mesh="arm_l2" class="collision" rgba="1 1 1 0.3"/>
+                <body name="R_arm_l3" gravcomp="1" pos="0.1644 0 -0.043">
+                  <inertial pos="0.08127 0.00414 0.04053" quat="0.63585 0.302666 0.36291 0.610233" mass="1.1608"
+                    diaginertia="0.00337861 0.0032617 0.000999685"/>
+                  <joint name="R_arm_j3" actuatorgravcomp="true" pos="0 0 0" axis="1 0 0" range="-3.071 3.071"
+                    actuatorfrcrange="-80 80" class="arm_j3_j4"/>
+                  <geom class="visual" material="m_ebebebff" mesh="arm_l3__c0"/>
+                  <geom mesh="arm_l3" class="collision" rgba="1 1 1 0.3"/>
+                  <body name="R_arm_l4" gravcomp="1" pos="0.113 0.0433 0.06">
+                    <inertial pos="0.07728 -0.03736 -0.02906" quat="0.511272 0.518486 0.586576 0.354544" mass="0.93204"
+                      diaginertia="0.00309063 0.00282456 0.000884815"/>
+                    <joint name="R_arm_j4" actuatorgravcomp="true" pos="0 0 0" axis="0 1 0" range="-3.071 0.244"
+                      actuatorfrcrange="-80 80" class="arm_j3_j4"/>
+                    <geom class="visual" material="m_ebebebff" mesh="arm_l4__c0"/>
+                    <geom mesh="arm_l4" class="collision" rgba="1 1 1 0.3"/>
+                    <body name="R_arm_l5" gravcomp="1" pos="0.1938 -0.0434 -0.04">
+                      <inertial pos="0.06457 0.0025 -1.30383e-05" quat="0.493389 0.494297 0.506112 0.506052"
+                        mass="0.64582" diaginertia="0.000560132 0.00052 0.000339868"/>
+                      <joint name="R_arm_j5" actuatorgravcomp="true" pos="0 0 0" axis="1 0 0" range="-3.071 3.071"
+                        actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                      <geom class="visual" material="m_ebebebff" mesh="arm_l5__c0" pos="0 0 0"
+                        quat="1.32679e-06 1 0 0"/>
+                      <geom pos="0 0 0" quat="1.32679e-06 1 0 0" mesh="arm_l5" class="collision" rgba="1 1 1 0.3"/>
+                      <body name="R_arm_l6" gravcomp="1" pos="0.0762 -0.0319 0">
+                        <inertial pos="0.05525 0.02614 -0.00267" quat="0.404607 0.421355 0.576996 0.570814"
+                          mass="0.55372" diaginertia="0.000436454 0.000380035 0.000273511"/>
+                        <joint name="R_arm_j6" actuatorgravcomp="true" pos="0 0 0" axis="0 -1 0" range="-1.396 1.396"
+                          actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                        <geom class="visual" material="m_ebebebff" mesh="R_arm_l6__c0"/>
+                        <geom mesh="R_arm_l6" class="collision" rgba="1 1 1 0.3"/>
+                        <body name="R_arm_l7" gravcomp="1" pos="0.065 0.032 0.0319">
+                          <inertial pos="0.0192272 -0.00130638 -0.000153609"
+                            quat="0.932032 -0.0189777 -0.334571 0.137906" mass="0.43802"
+                            diaginertia="0.0011744 0.00114293 0.000241026"/>
+                          <joint name="R_arm_j7" actuatorgravcomp="true" pos="0 0 0" axis="0 0 1" range="-1.117 1.378"
+                            actuatorfrcrange="-25 25" class="arm_j5_j7"/>
+                          <site name="R_attachment_site" pos="0.08577 0 -0.032"
+                            quat="0.500003163397 0.499996836603 0.49999999999 0.49999999999" size="0.003"/>
+                          <geom class="visual" material="m_ebebebff" mesh="arm_l7__c0"/>
+                          <geom mesh="arm_l7_part_01" class="collision" rgba="1 1 1 0.3"/>
+                          <geom mesh="arm_l7_part_02" class="collision" rgba="1 1 1 0.3"/>
+                          <geom class="visual" material="m_8d9092ff" mesh="arm_l8__c0" pos="0.11597 0 -0.0319998"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_01" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_02" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_03" class="collision"
+                            rgba="1 1 1 0.3"/>
+                          <geom pos="0.11597 0 -0.0319998" quat="1 0 0 0" mesh="arm_l8_part_04" class="collision"
+                            rgba="1 1 1 0.3"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position class="steering" name="L_wheel_j1" joint="L_wheel_j1"/>
+    <position class="steering" name="R_wheel_j1" joint="R_wheel_j1"/>
+    <position class="torso" name="torso_j1" joint="torso_j1" kp="24600" kv="1270" delay="0.024" nsample="16"/>
+    <position class="torso" name="torso_j2" joint="torso_j2" kp="28000" kv="1530" delay="0.024" nsample="16"/>
+    <position class="torso" name="torso_j3" joint="torso_j3" kp="28000" kv="1530" delay="0.024" nsample="16"/>
+    <general class="head_j1" name="head_j1" joint="head_j1"/>
+    <general class="head_j2" name="head_j2" joint="head_j2"/>
+    <general class="head_j3" name="head_j3" joint="head_j3"/>
+    <general class="arm_j1_j2" name="L_arm_j1" joint="L_arm_j1"/>
+    <general class="arm_j1_j2" name="L_arm_j2" joint="L_arm_j2"/>
+    <general class="arm_j3_j4" name="L_arm_j3" joint="L_arm_j3"/>
+    <general class="arm_j3_j4" name="L_arm_j4" joint="L_arm_j4"/>
+    <general class="arm_j5_j7" name="L_arm_j5" joint="L_arm_j5"/>
+    <general class="arm_j5_j7" name="L_arm_j6" joint="L_arm_j6"/>
+    <general class="arm_j5_j7" name="L_arm_j7" joint="L_arm_j7"/>
+    <general class="arm_j1_j2" name="R_arm_j1" joint="R_arm_j1"/>
+    <general class="arm_j1_j2" name="R_arm_j2" joint="R_arm_j2"/>
+    <general class="arm_j3_j4" name="R_arm_j3" joint="R_arm_j3"/>
+    <general class="arm_j3_j4" name="R_arm_j4" joint="R_arm_j4"/>
+    <general class="arm_j5_j7" name="R_arm_j5" joint="R_arm_j5"/>
+    <general class="arm_j5_j7" name="R_arm_j6" joint="R_arm_j6"/>
+    <general class="arm_j5_j7" name="R_arm_j7" joint="R_arm_j7"/>
+    <general class="wheel_tread_speed" name="L_wheel_j2_drive" joint="L_wheel_j2"/>
+    <general class="wheel_tread_speed" name="R_wheel_j2_drive" joint="R_wheel_j2" gear="-1"/>
+    <general class="arm_j1_j2_ff" name="L_arm_j1_velocity_ff" joint="L_arm_j1"/>
+    <general class="arm_j1_j2_ff" name="L_arm_j2_velocity_ff" joint="L_arm_j2"/>
+    <general class="arm_j3_j4_ff" name="L_arm_j3_velocity_ff" joint="L_arm_j3"/>
+    <general class="arm_j3_j4_ff" name="L_arm_j4_velocity_ff" joint="L_arm_j4"/>
+    <general class="arm_j5_j7_ff" name="L_arm_j5_velocity_ff" joint="L_arm_j5"/>
+    <general class="arm_j5_j7_ff" name="L_arm_j6_velocity_ff" joint="L_arm_j6"/>
+    <general class="arm_j5_j7_ff" name="L_arm_j7_velocity_ff" joint="L_arm_j7"/>
+    <general class="arm_j1_j2_ff" name="R_arm_j1_velocity_ff" joint="R_arm_j1"/>
+    <general class="arm_j1_j2_ff" name="R_arm_j2_velocity_ff" joint="R_arm_j2"/>
+    <general class="arm_j3_j4_ff" name="R_arm_j3_velocity_ff" joint="R_arm_j3"/>
+    <general class="arm_j3_j4_ff" name="R_arm_j4_velocity_ff" joint="R_arm_j4"/>
+    <general class="arm_j5_j7_ff" name="R_arm_j5_velocity_ff" joint="R_arm_j5"/>
+    <general class="arm_j5_j7_ff" name="R_arm_j6_velocity_ff" joint="R_arm_j6"/>
+    <general class="arm_j5_j7_ff" name="R_arm_j7_velocity_ff" joint="R_arm_j7"/>
+  </actuator>
+  <contact>
+    <exclude body1="base" body2="B_wheel_l2"/>
+    <exclude body1="base" body2="L_wheel_l2"/>
+    <exclude body1="base" body2="R_wheel_l2"/>
+    <exclude body1="base" body2="torso_l2"/>
+    <exclude body1="base" body2="torso_l3"/>
+    <exclude body1="B_wheel_l2" body2="L_wheel_l2"/>
+    <exclude body1="B_wheel_l2" body2="R_wheel_l2"/>
+    <exclude body1="B_wheel_l2" body2="torso_l1"/>
+    <exclude body1="B_wheel_l2" body2="torso_l2"/>
+    <exclude body1="B_wheel_l2" body2="torso_l3"/>
+    <exclude body1="B_wheel_l2" body2="L_arm_l1"/>
+    <exclude body1="B_wheel_l2" body2="L_arm_l2"/>
+    <exclude body1="B_wheel_l2" body2="R_arm_l1"/>
+    <exclude body1="B_wheel_l2" body2="R_arm_l2"/>
+    <exclude body1="B_wheel_l2" body2="R_arm_l3"/>
+    <exclude body1="B_wheel_l2" body2="head_l1"/>
+    <exclude body1="B_wheel_l2" body2="head_l2"/>
+    <exclude body1="B_wheel_l2" body2="head_l3"/>
+    <exclude body1="L_wheel_l2" body2="R_wheel_l2"/>
+    <exclude body1="L_wheel_l2" body2="torso_l1"/>
+    <exclude body1="L_wheel_l2" body2="torso_l2"/>
+    <exclude body1="L_wheel_l2" body2="torso_l3"/>
+    <exclude body1="L_wheel_l2" body2="R_arm_l1"/>
+    <exclude body1="L_wheel_l2" body2="R_arm_l2"/>
+    <exclude body1="L_wheel_l2" body2="R_arm_l3"/>
+    <exclude body1="L_wheel_l2" body2="R_arm_l4"/>
+    <exclude body1="L_wheel_l2" body2="head_l1"/>
+    <exclude body1="L_wheel_l2" body2="head_l2"/>
+    <exclude body1="L_wheel_l2" body2="head_l3"/>
+    <exclude body1="R_wheel_l2" body2="torso_l1"/>
+    <exclude body1="R_wheel_l2" body2="torso_l2"/>
+    <exclude body1="R_wheel_l2" body2="L_arm_l1"/>
+    <exclude body1="R_wheel_l2" body2="L_arm_l2"/>
+    <exclude body1="R_wheel_l2" body2="L_arm_l3"/>
+    <exclude body1="R_wheel_l2" body2="L_arm_l4"/>
+    <exclude body1="R_wheel_l2" body2="head_l1"/>
+    <exclude body1="R_wheel_l2" body2="head_l2"/>
+    <exclude body1="R_wheel_l2" body2="head_l3"/>
+    <exclude body1="torso_l1" body2="torso_l3"/>
+    <exclude body1="torso_l1" body2="L_arm_l1"/>
+    <exclude body1="torso_l1" body2="L_arm_l2"/>
+    <exclude body1="torso_l1" body2="R_arm_l1"/>
+    <exclude body1="torso_l1" body2="R_arm_l2"/>
+    <exclude body1="torso_l1" body2="head_l1"/>
+    <exclude body1="torso_l1" body2="head_l2"/>
+    <exclude body1="torso_l1" body2="head_l3"/>
+    <exclude body1="torso_l2" body2="L_arm_l1"/>
+    <exclude body1="torso_l2" body2="L_arm_l2"/>
+    <exclude body1="torso_l2" body2="R_arm_l1"/>
+    <exclude body1="torso_l2" body2="R_arm_l2"/>
+    <exclude body1="torso_l2" body2="head_l1"/>
+    <exclude body1="torso_l2" body2="head_l2"/>
+    <exclude body1="torso_l2" body2="head_l3"/>
+    <exclude body1="torso_l3" body2="L_arm_l2"/>
+    <exclude body1="torso_l3" body2="R_arm_l2"/>
+    <exclude body1="torso_l3" body2="head_l2"/>
+    <exclude body1="torso_l3" body2="head_l3"/>
+    <exclude body1="L_arm_l1" body2="L_arm_l3"/>
+    <exclude body1="L_arm_l1" body2="L_arm_l4"/>
+    <exclude body1="L_arm_l1" body2="R_arm_l1"/>
+    <exclude body1="L_arm_l1" body2="R_arm_l2"/>
+    <exclude body1="L_arm_l1" body2="R_arm_l3"/>
+    <exclude body1="L_arm_l1" body2="R_arm_l4"/>
+    <exclude body1="L_arm_l1" body2="R_arm_l5"/>
+    <exclude body1="L_arm_l1" body2="head_l1"/>
+    <exclude body1="L_arm_l1" body2="head_l2"/>
+    <exclude body1="L_arm_l1" body2="head_l3"/>
+    <exclude body1="L_arm_l2" body2="R_arm_l1"/>
+    <exclude body1="L_arm_l2" body2="R_arm_l2"/>
+    <exclude body1="L_arm_l2" body2="R_arm_l3"/>
+    <exclude body1="L_arm_l2" body2="R_arm_l4"/>
+    <exclude body1="L_arm_l2" body2="head_l1"/>
+    <exclude body1="L_arm_l2" body2="head_l2"/>
+    <exclude body1="L_arm_l2" body2="head_l3"/>
+    <exclude body1="L_arm_l3" body2="L_arm_l5"/>
+    <exclude body1="L_arm_l3" body2="L_arm_l6"/>
+    <exclude body1="L_arm_l3" body2="L_arm_l7"/>
+    <exclude body1="L_arm_l3" body2="R_arm_l1"/>
+    <exclude body1="L_arm_l3" body2="R_arm_l2"/>
+    <exclude body1="L_arm_l3" body2="R_arm_l3"/>
+    <exclude body1="L_arm_l3" body2="head_l1"/>
+    <exclude body1="L_arm_l3" body2="head_l2"/>
+    <exclude body1="L_arm_l3" body2="head_l3"/>
+    <exclude body1="L_arm_l4" body2="L_arm_l6"/>
+    <exclude body1="L_arm_l4" body2="L_arm_l7"/>
+    <exclude body1="L_arm_l4" body2="R_arm_l1"/>
+    <exclude body1="L_arm_l4" body2="R_arm_l2"/>
+    <exclude body1="L_arm_l5" body2="L_arm_l7"/>
+    <exclude body1="L_arm_l5" body2="R_arm_l1"/>
+    <exclude body1="R_arm_l1" body2="R_arm_l3"/>
+    <exclude body1="R_arm_l1" body2="R_arm_l4"/>
+    <exclude body1="R_arm_l1" body2="head_l1"/>
+    <exclude body1="R_arm_l1" body2="head_l2"/>
+    <exclude body1="R_arm_l1" body2="head_l3"/>
+    <exclude body1="R_arm_l2" body2="head_l1"/>
+    <exclude body1="R_arm_l2" body2="head_l2"/>
+    <exclude body1="R_arm_l2" body2="head_l3"/>
+    <exclude body1="R_arm_l3" body2="R_arm_l5"/>
+    <exclude body1="R_arm_l3" body2="R_arm_l6"/>
+    <exclude body1="R_arm_l3" body2="R_arm_l7"/>
+    <exclude body1="R_arm_l3" body2="head_l1"/>
+    <exclude body1="R_arm_l3" body2="head_l2"/>
+    <exclude body1="R_arm_l3" body2="head_l3"/>
+    <exclude body1="R_arm_l4" body2="R_arm_l6"/>
+    <exclude body1="R_arm_l4" body2="R_arm_l7"/>
+    <exclude body1="R_arm_l5" body2="R_arm_l7"/>
+    <exclude body1="head_l1" body2="head_l3"/>
+  </contact>
+  <!-- Signed rad/s. Use the position filter and gain, scaled by the feedforward gear. -->
+  <keyframe>
+    <key name="home" qpos="0 0 0.0547 1 0 0 0 0 0 0 0 0 0 0.52 1.05 0.18 0 0 0 -0.35 0 0 0 0 0 0 0.35 0 0 0 0 0 0"
+      act="0 0 0 -0.35 0 0 0 0 0 0 0.35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+      ctrl="0 0 0.52 1.05 0.18 0 0 0 -0.35 0 0 0 0 0 0 0.35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

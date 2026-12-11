@@ -28,6 +28,7 @@ Built by the Google DeepMind team with contributions from the open-source commun
 - [Christian Rauch](https://github.com/christianrauch)
 - [Dada Tian](https://github.com/lonelyfluency)
 - [eclare](https://github.com/eclare)
+- [Elijah Chan](https://github.com/elijahchan-dexmate)
 - [Eugene Frizza](https://github.com/eufrizz)
 - [Haochen Shi](https://github.com/hshi74)
 - [Ian Noh](https://github.com/dongridong)
