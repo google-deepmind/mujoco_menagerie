@@ -273,7 +273,7 @@
             <body name="shoulderPitchRight" pos="0 -0.16011 0.25742" quat="0.984807 -0.17365 0 0">
               <inertial pos="-0.00150404 -0.0268723 0.00010766" quat="0.0103482 0.705652 -0.0161722 0.708298"
                 mass="0.2031" diaginertia="0.000343746 0.000289114 0.00016992"/>
-              <joint name="shoulderPitch_Right" pos="0 0 0" axis="0 1 0" range="-2.7 1.1"/>
+              <joint name="shoulderPitch_Right" pos="0 0 0" axis="0 1 0" range="-2.7 1"/>
               <geom mesh="shoulderPitchRight" class="visual"/>
               <body name="shoulderRollRight" pos="0.0335 -0.0435 0" quat="0.984807 0.17365 0 0">
                 <inertial pos="-0.0286045 -0.0110459 -0.0140499" quat="0.863671 0.30066 -0.147632 0.37667" mass="0.7248"
