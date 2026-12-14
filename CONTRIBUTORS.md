@@ -55,6 +55,7 @@ Built by the Google DeepMind team with contributions from the open-source commun
 - [Tobias Jülg](https://github.com/juelg)
 - [Tony Ma](https://github.com/toekneema)
 - [Varad Vaidya](https://github.com/varadVaidya)
+- [Vihaan Agarwal](https://github.com/VihaanAgarwal)
 - [Yanan Sui](https://github.com/yanansui)
 
 ---
