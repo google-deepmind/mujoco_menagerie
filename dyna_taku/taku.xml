@@ -41,7 +41,7 @@
       </default>
       <default class="shoulder_pitch_joint">
         <joint armature="0.04597" frictionloss="0.2904" damping="0.171" axis="0 1 0"/>
-        <position forcerange="-55.6 55.6" kp="120" kv="5"/>
+        <position forcerange="-55.6 55.6" kp="120" dampratio="1"/>
         <default class="right_shoulder_pitch_joint">
           <joint range="-3.194650663 1.119820701"/>
         </default>
@@ -51,7 +51,7 @@
       </default>
       <default class="shoulder_roll_joint">
         <joint armature="0.04597" damping="0.171" frictionloss="0.2904" axis="1 0 0"/>
-        <position forcerange="-55.6 55.6" kp="120" kv="5"/>
+        <position forcerange="-55.6 55.6" kp="120" dampratio="1"/>
         <default class="right_shoulder_roll_joint">
           <joint range="-2.418747091 0.284314135"/>
         </default>
@@ -61,7 +61,7 @@
       </default>
       <default class="shoulder_yaw_joint">
         <joint armature="0.03067" damping="0.01" frictionloss="1.22" axis="0 0 1"/>
-        <position forcerange="-21.4 21.4" kp="100" kv="5"/>
+        <position forcerange="-21.4 21.4" kp="100" dampratio="1"/>
         <default class="right_shoulder_yaw_joint">
           <joint range="-2.021248353 2.006744667"/>
         </default>
@@ -71,7 +71,7 @@
       </default>
       <default class="elbow_joint">
         <joint axis="0 1 0" armature="0.03067" frictionloss="1.22" damping="0.01"/>
-        <position forcerange="-21.4 21.4" kp="100" kv="5"/>
+        <position forcerange="-21.4 21.4" kp="100" dampratio="1"/>
         <default class="right_elbow_joint">
           <joint range="-2.286381320 0.056653388"/>
         </default>
@@ -81,7 +81,7 @@
       </default>
       <default class="wrist_yaw_joint">
         <joint axis="0 0 1" armature="0.01358" frictionloss="0.2878" damping="0.01758"/>
-        <position forcerange="-15 15" kp="60" kv="5"/>
+        <position forcerange="-15 15" kp="60" dampratio="1"/>
         <default class="right_wrist_yaw_joint">
           <joint range="-2.002939850 1.988052191"/>
         </default>
@@ -91,7 +91,7 @@
       </default>
       <default class="wrist_pitch_joint">
         <joint axis="0 1 0" frictionloss="0.2878" armature="0.01358" damping="0.01758"/>
-        <position forcerange="-15 15" kp="60" kv="5"/>
+        <position forcerange="-15 15" kp="60" dampratio="1"/>
         <default class="right_wrist_pitch_joint">
           <joint range="-1.004227545 1.157589626"/>
         </default>
@@ -101,7 +101,7 @@
       </default>
       <default class="wrist_roll_joint">
         <joint axis="1 0 0" frictionloss="0.2878" armature="0.01358" damping="0.01758"/>
-        <position forcerange="-15 15" kp="60" kv="5"/>
+        <position forcerange="-15 15" kp="60" dampratio="1"/>
         <default class="right_wrist_roll_joint">
           <joint range="-1.575683249 1.577254045"/>
         </default>
