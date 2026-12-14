@@ -1,0 +1,288 @@
+<mujoco model="rbq10">
+  <compiler angle="radian" meshdir="assets" texturedir="assets" autolimits="true"/>
+
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="100"/>
+
+  <default>
+    <default class="rbq10">
+      <geom friction="0.0" margin="0.001" condim="1"/>
+      <default class="abduction">
+        <default class="left_abduction">
+          <joint axis="1 0 0" range="-0.5411 0.733" armature="0.014058265" frictionloss="0.5"/>
+          <motor ctrlrange="-100 100"/>
+        </default>
+        <default class="right_abduction">
+          <joint axis="1 0 0" range="-0.733 0.5411" armature="0.014058265" frictionloss="0.5"/>
+          <motor ctrlrange="-100 100"/>
+        </default>
+      </default>
+      <default class="hip">
+        <joint axis="0 1 0" range="-6.2832 6.2832" armature="0.014058265" frictionloss="0.5"/>
+        <motor ctrlrange="-100 100"/>
+      </default>
+      <default class="knee">
+        <joint axis="0 1 0" range="-2.8274 -0.4189" armature="0.0214816" frictionloss="0.5"/>
+        <motor ctrlrange="-150 150"/>
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3"/>
+        <default class="rigid">
+          <geom priority="3" condim="3" friction="0.45" solref="0.005 1"/>
+        </default>
+        <default class="foot">
+          <geom type="sphere" size="0.03" priority="4" condim="3" solref="0.005 1" friction="0.8"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="trunk_texture" type="2d" file="trunk_skin.png"/>
+    <material name="trunk_material" texture="trunk_texture"/>
+    <texture name="hip_texture" type="2d" file="hip_skin.png"/>
+    <material name="hip_material" texture="hip_texture"/>
+    <texture name="thigh_left_texture" type="2d" file="thigh_left_skin.png"/>
+    <material name="thigh_left_material" texture="thigh_left_texture"/>
+    <texture name="thigh_right_texture" type="2d" file="thigh_right_skin.png"/>
+    <material name="thigh_right_material" texture="thigh_right_texture"/>
+    <texture name="calf_texture" type="2d" file="calf_skin.png"/>
+    <material name="calf_material" texture="calf_texture"/>
+    <mesh name="trunk" file="trunk.obj"/>
+    <mesh name="hip2" file="hip2.obj"/>
+    <mesh name="hip3" file="hip3.obj"/>
+    <mesh name="thigh" file="thigh.obj"/>
+    <mesh name="calf" file="calf.obj"/>
+    <mesh name="trunk_collision_0" file="trunk_collision_0.obj"/>
+    <mesh name="trunk_collision_1" file="trunk_collision_1.obj"/>
+    <mesh name="trunk_collision_2" file="trunk_collision_2.obj"/>
+    <mesh name="trunk_collision_3" file="trunk_collision_3.obj"/>
+    <mesh name="trunk_collision_4" file="trunk_collision_4.obj"/>
+    <mesh name="trunk_collision_5" file="trunk_collision_5.obj"/>
+    <mesh name="trunk_collision_6" file="trunk_collision_6.obj"/>
+    <mesh name="trunk_collision_7" file="trunk_collision_7.obj"/>
+    <mesh name="trunk_collision_8" file="trunk_collision_8.obj"/>
+    <mesh name="trunk_collision_9" file="trunk_collision_9.obj"/>
+    <mesh name="trunk_collision_10" file="trunk_collision_10.obj"/>
+    <mesh name="trunk_collision_11" file="trunk_collision_11.obj"/>
+    <mesh name="trunk_collision_12" file="trunk_collision_12.obj"/>
+    <mesh name="trunk_collision_13" file="trunk_collision_13.obj"/>
+    <mesh name="trunk_collision_14" file="trunk_collision_14.obj"/>
+    <mesh name="thigh_collision_0" file="thigh_collision_0.obj"/>
+    <mesh name="thigh_collision_1" file="thigh_collision_1.obj"/>
+    <mesh name="calf_collision_0" file="calf_collision_0.obj"/>
+    <mesh name="calf_collision_1" file="calf_collision_1.obj"/>
+    <mesh name="calf_collision_2" file="calf_collision_2.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="trunk" pos="0 0 0.7" childclass="rbq10">
+      <inertial pos="-0.013265 0 0.011765" quat="0.000481925 0.73405 0.00101222 0.679094" mass="16.758"
+        diaginertia="0.681859 0.590891 0.160688"/>
+      <freejoint/>
+      <geom mesh="trunk" material="trunk_material" class="visual"/>
+      <geom mesh="trunk_collision_0" class="rigid"/>
+      <geom mesh="trunk_collision_1" class="rigid"/>
+      <geom mesh="trunk_collision_2" class="rigid"/>
+      <geom mesh="trunk_collision_3" class="rigid"/>
+      <geom mesh="trunk_collision_4" class="rigid"/>
+      <geom mesh="trunk_collision_5" class="rigid"/>
+      <geom mesh="trunk_collision_6" class="rigid"/>
+      <geom mesh="trunk_collision_7" class="rigid"/>
+      <geom mesh="trunk_collision_8" class="rigid"/>
+      <geom mesh="trunk_collision_9" class="rigid"/>
+      <geom mesh="trunk_collision_10" class="rigid"/>
+      <geom mesh="trunk_collision_11" class="rigid"/>
+      <geom mesh="trunk_collision_12" class="rigid"/>
+      <geom mesh="trunk_collision_13" class="rigid"/>
+      <geom mesh="trunk_collision_14" class="rigid"/>
+      <camera name="track_cam" mode="track" pos="0 -2 1" xyaxes="1 0 0 0 0.447 0.894"/>
+      <site name="imu" pos="-0.0785 0 0.000984"/>
+      <camera name="BT0" pos="0.364 0 -0.024919" quat="0 -0.1736482 0 0.9848078" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT1" pos="0.26097 0 -0.04582" quat="0 0.1218693 0 0.9925462" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT2" pos="-0.19515 0.0065 -0.0465" quat="0 0 0 1" focal="1.93e-3 1.93e-3" resolution="640 360"
+        sensorsize="3896e-6 2140e-6"/>
+      <camera name="BT3" pos="-0.352082 -0.000011 -0.018938" quat="0.9646162 -0.0136345 0.2583591 -0.0507958"
+        focal="1.93e-3 1.93e-3" resolution="640 360" sensorsize="3896e-6 2140e-6"/>
+      <camera name="FT0" pos="0.388031 -0.037500 0.037764" quat="0.5 0.5 -0.5 -0.5" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="384e-5 240e-5"/>
+      <camera name="RR0" pos="-0.388031 0.037500 0.037764" quat="-0.5 -0.5 -0.5 -0.5" focal="1.93e-3 1.93e-3"
+        resolution="640 360" sensorsize="384e-5 240e-5"/>
+      <body name="HR_hip" pos="-0.31218 -0.09 0">
+        <inertial pos="0.027522 -0.01681 -0.00187" quat="-0.127029 0.686557 0.171516 0.695043" mass="3.66934"
+          diaginertia="0.0121511 0.0107049 0.00618655"/>
+        <joint name="joint0_HRR" class="right_abduction"/>
+        <geom mesh="hip3" material="hip_material" quat="-3.67321e-06 0 0 1" class="visual"/>
+        <body name="HR_thigh" pos="0 -0.10285 0">
+          <inertial pos="-0.004765 -0.00441 -0.06311" quat="0.714373 0.0309444 0.0112946 0.698989" mass="1.80014"
+            diaginertia="0.0197858 0.0190514 0.00175271"/>
+          <joint name="joint1_HRP" class="hip"/>
+          <geom mesh="thigh" material="thigh_right_material" class="visual"/>
+          <geom mesh="thigh_collision_0" class="rigid"/>
+          <geom mesh="thigh_collision_1" class="rigid"/>
+          <body name="HR_calf" pos="0 0 -0.33">
+            <inertial pos="0.008988 7.2e-05 -0.14911" quat="0.708073 -0.00115092 -0.00270364 0.706133" mass="0.452"
+              diaginertia="0.00433138 0.00428525 6.1498e-05"/>
+            <joint name="joint2_HRK" class="knee"/>
+            <geom mesh="calf" material="calf_material" class="visual"/>
+            <geom mesh="calf_collision_0" class="rigid"/>
+            <geom mesh="calf_collision_1" class="rigid"/>
+            <geom mesh="calf_collision_2" class="rigid"/>
+            <body name="HR_foot" pos="0 0 -0.33">
+              <inertial pos="0 0 0" mass="0.06" diaginertia="9.6e-06 9.6e-06 9.6e-06"/>
+              <geom name="HR" pos="-0.01 0 -0.005" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="HL_hip" pos="-0.31218 0.09 0">
+        <inertial pos="0.027522 0.01681 -0.00187" quat="0.127029 0.686557 -0.171516 0.695043" mass="3.66934"
+          diaginertia="0.0121511 0.0107049 0.00618655"/>
+        <joint name="joint3_HLR" class="left_abduction"/>
+        <geom mesh="hip2" material="hip_material" quat="3.26795e-07 0 0 1" class="visual"/>
+        <body name="HL_thigh" pos="0 0.10285 0">
+          <inertial pos="-0.004765 0.00441 -0.06311" quat="0.698989 0.0112946 0.0309444 0.714373" mass="1.80014"
+            diaginertia="0.0197858 0.0190514 0.00175271"/>
+          <joint name="joint4_HLP" class="hip"/>
+          <geom mesh="thigh" material="thigh_left_material" class="visual"/>
+          <geom mesh="thigh_collision_0" class="rigid"/>
+          <geom mesh="thigh_collision_1" class="rigid"/>
+          <body name="HL_calf" pos="0 0 -0.33">
+            <inertial pos="0.008988 -7.2e-05 -0.14911" quat="0.706133 -0.00270364 -0.00115092 0.708073" mass="0.452"
+              diaginertia="0.00433138 0.00428525 6.1498e-05"/>
+            <joint name="joint5_HLK" class="knee"/>
+            <geom mesh="calf" material="calf_material" class="visual"/>
+            <geom mesh="calf_collision_0" class="rigid"/>
+            <geom mesh="calf_collision_1" class="rigid"/>
+            <geom mesh="calf_collision_2" class="rigid"/>
+            <body name="HL_foot" pos="0 0 -0.33">
+              <inertial pos="0 0 0" mass="0.06" diaginertia="9.6e-06 9.6e-06 9.6e-06"/>
+              <geom name="HL" pos="-0.01 0 -0.005" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.31218 -0.09 0">
+        <inertial pos="-0.027522 -0.01681 -0.00187" quat="0.171516 0.695043 -0.127029 0.686557" mass="3.66934"
+          diaginertia="0.0121511 0.0107049 0.00618655"/>
+        <joint name="joint6_FRR" class="right_abduction"/>
+        <geom mesh="hip2" material="hip_material" class="visual"/>
+        <body name="FR_thigh" pos="0 -0.10285 0">
+          <inertial pos="-0.004765 -0.00441 -0.06311" quat="0.714373 0.0309444 0.0112946 0.698989" mass="1.80014"
+            diaginertia="0.0197858 0.0190514 0.00175271"/>
+          <joint name="joint7_FRP" class="hip"/>
+          <geom mesh="thigh" material="thigh_right_material" class="visual"/>
+          <geom mesh="thigh_collision_0" class="rigid"/>
+          <geom mesh="thigh_collision_1" class="rigid"/>
+          <body name="FR_calf" pos="0 0 -0.33">
+            <inertial pos="0.008988 7.2e-05 -0.14911" quat="0.708073 -0.00115092 -0.00270364 0.706133" mass="0.452"
+              diaginertia="0.00433138 0.00428525 6.1498e-05"/>
+            <joint name="joint8_FRK" class="knee"/>
+            <geom mesh="calf" material="calf_material" class="visual"/>
+            <geom mesh="calf_collision_0" class="rigid"/>
+            <geom mesh="calf_collision_1" class="rigid"/>
+            <geom mesh="calf_collision_2" class="rigid"/>
+            <body name="FR_foot" pos="0 0 -0.33">
+              <inertial pos="0 0 0" mass="0.06" diaginertia="9.6e-06 9.6e-06 9.6e-06"/>
+              <geom name="FR" pos="-0.01 0 -0.005" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FL_hip" pos="0.31218 0.09 0">
+        <inertial pos="-0.027522 0.01681 -0.00187" quat="-0.171516 0.695043 0.127029 0.686557" mass="3.66934"
+          diaginertia="0.0121511 0.0107049 0.00618655"/>
+        <joint name="joint9_FLR" class="left_abduction"/>
+        <geom mesh="hip3" material="hip_material" class="visual"/>
+        <body name="FL_thigh" pos="0 0.10285 0">
+          <inertial pos="-0.004765 0.00441 -0.06311" quat="0.698989 0.0112946 0.0309444 0.714373" mass="1.80014"
+            diaginertia="0.0197858 0.0190514 0.00175271"/>
+          <joint name="joint10_FLP" class="hip"/>
+          <geom mesh="thigh" material="thigh_left_material" class="visual"/>
+          <geom mesh="thigh_collision_0" class="rigid"/>
+          <geom mesh="thigh_collision_1" class="rigid"/>
+          <body name="FL_calf" pos="0 0 -0.33">
+            <inertial pos="0.008988 -7.2e-05 -0.14911" quat="0.706133 -0.00270364 -0.00115092 0.708073" mass="0.452"
+              diaginertia="0.00433138 0.00428525 6.1498e-05"/>
+            <joint name="joint11_FLK" class="knee"/>
+            <geom mesh="calf" material="calf_material" class="visual"/>
+            <geom mesh="calf_collision_0" class="rigid"/>
+            <geom mesh="calf_collision_1" class="rigid"/>
+            <geom mesh="calf_collision_2" class="rigid"/>
+            <body name="FL_foot" pos="0 0 -0.33">
+              <inertial pos="0 0 0" mass="0.06" diaginertia="9.6e-06 9.6e-06 9.6e-06"/>
+              <geom name="FL" pos="-0.01 0 -0.005" class="foot"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="motor0_HRR" joint="joint0_HRR" class="right_abduction"/>
+    <motor name="motor1_HRP" joint="joint1_HRP" class="hip"/>
+    <motor name="motor2_HRK" joint="joint2_HRK" class="knee"/>
+    <motor name="motor3_HLR" joint="joint3_HLR" class="left_abduction"/>
+    <motor name="motor4_HLP" joint="joint4_HLP" class="hip"/>
+    <motor name="motor5_HLK" joint="joint5_HLK" class="knee"/>
+    <motor name="motor6_FRR" joint="joint6_FRR" class="right_abduction"/>
+    <motor name="motor7_FRP" joint="joint7_FRP" class="hip"/>
+    <motor name="motor8_FRK" joint="joint8_FRK" class="knee"/>
+    <motor name="motor9_FLR" joint="joint9_FLR" class="left_abduction"/>
+    <motor name="motor10_FLP" joint="joint10_FLP" class="hip"/>
+    <motor name="motor11_FLK" joint="joint11_FLK" class="knee"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="joint0_HRR_pos" joint="joint0_HRR"/>
+    <jointpos name="joint1_HRP_pos" joint="joint1_HRP"/>
+    <jointpos name="joint2_HRK_pos" joint="joint2_HRK"/>
+    <jointpos name="joint3_HLR_pos" joint="joint3_HLR"/>
+    <jointpos name="joint4_HLP_pos" joint="joint4_HLP"/>
+    <jointpos name="joint5_HLK_pos" joint="joint5_HLK"/>
+    <jointpos name="joint6_FRR_pos" joint="joint6_FRR"/>
+    <jointpos name="joint7_FRP_pos" joint="joint7_FRP"/>
+    <jointpos name="joint8_FRK_pos" joint="joint8_FRK"/>
+    <jointpos name="joint9_FLR_pos" joint="joint9_FLR"/>
+    <jointpos name="joint10_FLP_pos" joint="joint10_FLP"/>
+    <jointpos name="joint11_FLK_pos" joint="joint11_FLK"/>
+    <jointvel name="joint0_HRR_vel" joint="joint0_HRR"/>
+    <jointvel name="joint1_HRP_vel" joint="joint1_HRP"/>
+    <jointvel name="joint2_HRK_vel" joint="joint2_HRK"/>
+    <jointvel name="joint3_HLR_vel" joint="joint3_HLR"/>
+    <jointvel name="joint4_HLP_vel" joint="joint4_HLP"/>
+    <jointvel name="joint5_HLK_vel" joint="joint5_HLK"/>
+    <jointvel name="joint6_FRR_vel" joint="joint6_FRR"/>
+    <jointvel name="joint7_FRP_vel" joint="joint7_FRP"/>
+    <jointvel name="joint8_FRK_vel" joint="joint8_FRK"/>
+    <jointvel name="joint9_FLR_vel" joint="joint9_FLR"/>
+    <jointvel name="joint10_FLP_vel" joint="joint10_FLP"/>
+    <jointvel name="joint11_FLK_vel" joint="joint11_FLK"/>
+    <jointactuatorfrc name="joint0_HRR_torque" joint="joint0_HRR"/>
+    <jointactuatorfrc name="joint1_HRP_torque" joint="joint1_HRP"/>
+    <jointactuatorfrc name="joint2_HRK_torque" joint="joint2_HRK"/>
+    <jointactuatorfrc name="joint3_HLR_torque" joint="joint3_HLR"/>
+    <jointactuatorfrc name="joint4_HLP_torque" joint="joint4_HLP"/>
+    <jointactuatorfrc name="joint5_HLK_torque" joint="joint5_HLK"/>
+    <jointactuatorfrc name="joint6_FRR_torque" joint="joint6_FRR"/>
+    <jointactuatorfrc name="joint7_FRP_torque" joint="joint7_FRP"/>
+    <jointactuatorfrc name="joint8_FRK_torque" joint="joint8_FRK"/>
+    <jointactuatorfrc name="joint9_FLR_torque" joint="joint9_FLR"/>
+    <jointactuatorfrc name="joint10_FLP_torque" joint="joint10_FLP"/>
+    <jointactuatorfrc name="joint11_FLK_torque" joint="joint11_FLK"/>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+    <framepos name="frame_pos" objtype="site" objname="imu"/>
+    <framelinvel name="frame_vel" objtype="site" objname="imu"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0.545 1 0 0 0 0 0.8116 -1.396 0 0.8116 -1.396 0 0.7941 -1.431 0 0.7941 -1.431"/>
+  </keyframe>
+</mujoco>
