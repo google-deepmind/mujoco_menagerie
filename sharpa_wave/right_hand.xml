@@ -41,24 +41,16 @@
     <material name="silver" rgba="0.79 0.82 0.93 1"/>
     <material name="green" rgba="0.2 1 0.2 1"/>
     <mesh name="right_hand_C_MC_visual" content_type="model/stl" file="right_hand_C_MC_visual.STL"/>
-    <mesh name="right_hand_C_MC" content_type="model/stl" file="right_hand_C_MC.STL"/>
     <mesh name="right_thumb_CMC_VL" content_type="model/stl" file="right_thumb_CMC_VL.STL"/>
     <mesh name="right_thumb_MC_visual" content_type="model/stl" file="right_thumb_MC_visual.STL"/>
-    <mesh name="right_thumb_MC" content_type="model/stl" file="right_thumb_MC.STL"/>
     <mesh name="right_thumb_MCP_VL_visual" content_type="model/stl" file="right_thumb_MCP_VL_visual.STL"/>
     <mesh name="right_thumb_PP_visual" content_type="model/stl" file="right_thumb_PP_visual.STL"/>
-    <mesh name="right_thumb_PP" content_type="model/stl" file="right_thumb_PP.STL"/>
     <mesh name="DP_Visual_HB1_TH" content_type="model/stl" file="DP_Visual_HB1_TH.STL"/>
-    <mesh name="DP_HB1_TH" content_type="model/stl" file="DP_HB1_TH.STL"/>
     <mesh name="elastomer_HB1_TH" content_type="model/stl" file="elastomer_HB1_TH.STL"/>
     <mesh name="right_MCP_VL_visual" content_type="model/stl" file="right_MCP_VL_visual.STL"/>
-    <mesh name="MCP_VL" content_type="model/stl" file="MCP_VL.STL"/>
     <mesh name="right_PP_visual" content_type="model/stl" file="right_PP_visual.STL"/>
-    <mesh name="right_PP" content_type="model/stl" file="right_PP.STL"/>
     <mesh name="right_MP_visual" content_type="model/stl" file="right_MP_visual.STL"/>
-    <mesh name="right_MP" content_type="model/stl" file="right_MP.STL"/>
     <mesh name="DP_visual_HB1_4F" content_type="model/stl" file="DP_visual_HB1_4F.STL"/>
-    <mesh name="DP_HB1_4F" content_type="model/stl" file="DP_HB1_4F.STL"/>
     <mesh name="elastomer_HB1_4F" content_type="model/stl" file="elastomer_HB1_4F.STL"/>
     <mesh name="right_pinky_MC_visual" content_type="model/stl" file="right_pinky_MC_visual.STL"/>
     <mesh name="right_pinky_MC" content_type="model/stl" file="right_pinky_MC.STL"/>
