@@ -2,6 +2,13 @@
 
 All notable changes to this model will be documented in this file.
 
+## [2026-12-15]
+
+- Removed unused legacy collision and unreferenced `.STL` meshes from
+  `assets/{left,right}/` (`DP_HB1_*`, `MCP_VL`, `*_hand_C_MC`, `*_thumb_MC`,
+  `*_PP`, `*_MP`, `*_thumb_PP`, `finger_DP_merged`, `thumb_DP_merged`) and
+  their unused `<mesh>` declarations in `left_hand.xml` and `right_hand.xml`.
+
 ## [2026-11-02]
 
 - Migrate legacy joint `actuatorfrcrange` to actuator `forcerange`.
