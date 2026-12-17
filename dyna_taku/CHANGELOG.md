@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-17]
+
+- Reflect the DynaClaw motor transmission in finger force, gains, inertia, friction and damping.
+
 ## [2026-12-13]
 
 - Replace underdamped `kv="5"` with `dampratio="1"` on arm position actuator defaults in `taku.xml`.
