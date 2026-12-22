@@ -54,6 +54,11 @@ from the minimum local CAD linkage ratio (38.5449 rad/m) over 0–34.5 mm of
 opening. The actual linkage ratio varies with opening; the fixed ratio is not
 an explicit linkage simulation.
 
+Each actuator drives a fixed tendon with length `(q_rear - q_front) / 2`.
+This preserves the per-finger command scale and splits the drive force equally
+between opposing slides. The joint equality still synchronizes the fingers.
+The tendon range supplies the inherited control range without adding a limit.
+
 The motor's 7.5 N·m rated torque gives a 288.75 N actuator force cap, shared
 between the coupled fingers (144.375 N per pad for an ideal symmetric static
 grip). The motor stiffness of 15 N·m/rad maps to `kp=22233.75` N/m. Each slide

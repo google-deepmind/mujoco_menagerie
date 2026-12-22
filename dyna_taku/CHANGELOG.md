@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-22]
+
+- Distribute each gripper actuator's force symmetrically across both fingers.
+
 ## [2026-12-17]
 
 - Reflect the DynaClaw motor transmission in finger force, gains, inertia, friction and damping.
