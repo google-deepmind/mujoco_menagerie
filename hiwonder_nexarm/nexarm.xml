@@ -1,0 +1,213 @@
+<mujoco model="nexarm">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <visual>
+    <scale contactwidth="0.03" contactheight="0.01" forcewidth="0.01"/>
+  </visual>
+
+  <default>
+    <default class="nexarm">
+      <position inheritrange="1"/>
+      <default class="hx65hm">
+        <!-- HX-65HM: shoulder lift (joint2) -->
+        <joint armature="0.0324" damping="0" frictionloss="0.515"/>
+        <position kp="73.6" kv="5.13" forcerange="-6.38 6.38"/>
+      </default>
+      <default class="hx30hm">
+        <!-- HX-30HM: joint1, joint3, joint4 -->
+        <joint armature="0.0199" damping="0" frictionloss="0.106"/>
+        <position kp="21.1" kv="1.26" forcerange="-2.94 2.94"/>
+      </default>
+      <default class="hx12h">
+        <!-- HX-12H: wrist roll (joint5) -->
+        <joint armature="0.0214" damping="0" frictionloss="0.047"/>
+        <position kp="8.44" kv="0.65" forcerange="-1.18 1.18"/>
+      </default>
+      <default class="hx12h_gripper">
+        <!-- 0 = open, 0.025 = closed stop, 0.030 = 5 mm squeeze margin -->
+        <joint type="slide" range="0 0.025" armature="0.1" damping="1.0" frictionloss="0.1"/>
+        <position ctrlrange="0 0.030" kp="1500" kv="60" forcerange="-60 60" inheritrange="0"/>
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" mass="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3" mass="0" rgba="0.25 0.65 0.40 0.5"/>
+        <default class="finger_body">
+          <geom type="box" rgba="0.38 0.49 0.78 0.5"/>
+        </default>
+        <default class="finger_pad">
+          <geom type="box" condim="6" friction="1 5e-3 5e-4" solref="0.01 1" priority="1" rgba="0.90 0.75 0.15 0.6"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="anodized_black" rgba="0.18 0.185 0.195 1" specular="0.35" shininess="0.32"/>
+    <material name="anodized_charcoal" rgba="0.24 0.245 0.255 1" specular="0.45" shininess="0.38"/>
+    <material name="matte_charcoal" rgba="0.21 0.215 0.225 1" specular="0.30" shininess="0.28"/>
+    <material name="silicone_black" rgba="0.16 0.16 0.17 1" specular="0.14" shininess="0.12"/>
+
+    <mesh file="base_link.stl"/>
+    <mesh file="link1.stl"/>
+    <mesh file="link2.stl"/>
+    <mesh file="link3.stl"/>
+    <mesh file="link4.stl"/>
+    <mesh file="link5.stl"/>
+    <mesh file="gripper_link.stl"/>
+    <mesh file="gripper_base_link.stl"/>
+    <mesh file="left_jaw_link.stl"/>
+    <mesh file="right_jaw_link.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" childclass="nexarm">
+      <inertial pos="0.00208127 1.57457e-07 0.017975" quat="0.486012 0.489183 -0.510202 0.513991" mass="0.5237065"
+        diaginertia="0.000977393 0.000731281 0.000708447"/>
+      <geom name="base_visual" class="visual" mesh="base_link" material="anodized_black"/>
+      <geom name="base_housing_col" class="collision" type="box" pos="0 0 0.0285" size="0.0557 0.0557 0.0275"/>
+      <geom name="base_collar_col" class="collision" type="cylinder" pos="0 0 0.0625" size="0.050 0.0065"/>
+
+      <body name="link1" pos="0.00042383 0 0.071003">
+        <inertial pos="-0.000248617 -3.4495e-07 0.00801456" quat="0.0780788 0.0787275 0.702741 -0.702752"
+          mass="0.330675" diaginertia="0.000320633 0.000314493 0.000269686"/>
+        <joint name="joint1" class="hx30hm" axis="0 0 -1" range="-2.09 2.09"/>
+        <geom name="link1_visual" class="visual" mesh="link1" material="matte_charcoal"/>
+        <geom name="link1_turntable_col" class="collision" type="cylinder" pos="0 0 0.002" size="0.047 0.008"/>
+        <geom name="link1_servo_col" class="collision" type="box" pos="-0.0005 0 0.030" size="0.014 0.035 0.020"/>
+
+        <body name="link2" pos="-0.00041844 0.03728 0.039446">
+          <inertial pos="0.00103031 -0.0372984 0.11793" quat="0.9998 0.000156685 0.0199357 0.00123522" mass="0.160326"
+            diaginertia="0.000816724 0.000790734 5.87401e-05"/>
+          <joint name="joint2" class="hx65hm" axis="0 1 0" range="-1.57 1.0"/>
+          <geom name="link2_visual" class="visual" mesh="link2" material="anodized_charcoal"/>
+          <geom name="link2_yoke_col" class="collision" type="box" pos="-0.0001 -0.0373 0.009"
+            size="0.0125 0.039 0.019"/>
+          <geom name="link2_beam_col" class="collision" type="box" pos="-0.0011 -0.0373 0.119"
+            size="0.0108 0.0153 0.089"/>
+          <geom name="link2_clevis_col" class="collision" type="box" pos="0.0125 -0.0373 0.2215"
+            size="0.0322 0.0222 0.0138"/>
+
+          <body name="link3" pos="0.0348 -0.01893 0.22535">
+            <inertial pos="0.0136656 -0.0184172 -0.0711722" quat="0.995589 3.85528e-07 -0.0938187 2.27019e-05"
+              mass="0.161881" diaginertia="0.000451756 0.000443733 2.47814e-05"/>
+            <!-- Upper limit reduced from 0.30 to stop link2/link4 contact -->
+            <joint name="joint3" class="hx30hm" axis="0 1 0" range="-3.14 0.21" frictionloss="0.458"/>
+            <geom name="link3_visual" class="visual" mesh="link3" material="anodized_charcoal"/>
+            <frame quat="0.99551 0 -0.09463 0">
+              <geom name="link3_elbow_servo_col" class="collision" type="box" pos="0 -0.0183 -0.0125"
+                size="0.0152 0.0183 0.0225"/>
+              <geom name="link3_forearm_col" class="collision" type="box" pos="0 -0.0186 -0.0725"
+                size="0.0135 0.0180 0.0375"/>
+              <geom name="link3_wrist_servo_col" class="collision" type="box" pos="0 -0.0183 -0.1325"
+                size="0.0152 0.0183 0.0225"/>
+            </frame>
+
+            <body name="link4" pos="0.027316 0 -0.14239">
+              <inertial pos="0.0279268 -0.0183859 -0.00645634" quat="0.00697166 0.594624 0.0103879 -0.803907"
+                mass="0.0576143" diaginertia="2.12909e-05 1.76546e-05 1.52465e-05"/>
+              <joint name="joint4" class="hx30hm" axis="0 1 0" range="-0.66 1.57"/>
+              <geom name="link4_visual" class="visual" mesh="link4" material="matte_charcoal"/>
+              <geom name="link4_clevis_col" class="collision" type="box" pos="0.0025 -0.0184 0"
+                size="0.0125 0.0222 0.010"/>
+              <geom name="link4_servo_col" class="collision" type="box" pos="0.0311 -0.0184 -0.0081"
+                size="0.0161 0.0222 0.0181"/>
+              <geom name="link4_cam_tab_col" class="collision" type="box" pos="0.0428 -0.0184 0.0145"
+                size="0.0030 0.0145 0.0046"/>
+              <site name="camera_mount_site" pos="0.04585 -0.0185 0.0155" quat="0.707107 0 0.707107 0" size="0.005"
+                rgba="0.15 0.65 0.95 0.5" group="4"/>
+
+              <body name="link5" pos="0.049832 -0.018351 -0.00031098">
+                <inertial pos="-0.00274995 9.07463e-10 1.66504e-05" quat="0.00086366 -0.00290151 -0.285335 -0.958423"
+                  mass="0.00274012" diaginertia="1.64301e-07 8.93392e-08 8.87771e-08"/>
+                <!-- Aligned to +X (upstream URDF is skewed by 0.35 deg) -->
+                <joint name="joint5" class="hx12h" axis="1 0 0" range="-2.09 2.09"/>
+                <geom name="link5_visual" class="visual" mesh="link5" material="anodized_charcoal"/>
+
+                <body name="gripper_link" pos="0.035032 0 -0.00022027">
+                  <inertial pos="-0.00859224 -5.09611e-09 -0.00359808" quat="0.397321 0.397321 -0.584923 0.584924"
+                    mass="0.0840069" diaginertia="4.8465e-05 3.95832e-05 2.07443e-05"/>
+                  <geom name="gripper_visual" class="visual" mesh="gripper_link" material="anodized_black"/>
+                  <geom name="gripper_pinion_visual" class="visual" pos="0.0023084 0 -1.4336e-05"
+                    mesh="gripper_base_link" material="anodized_charcoal"/>
+                  <geom name="gripper_servo_col" class="collision" type="box" pos="-0.020 0 -0.008"
+                    size="0.015 0.020 0.0175"/>
+                  <geom name="gripper_rail_col" class="collision" type="box" pos="0.0032 0 0"
+                    size="0.0082 0.0519 0.0155"/>
+                  <!-- Center between closed fingertip pads (+Z outward) -->
+                  <site name="pinch" pos="0.0325 0 0" quat="0.707107 0 0.707107 0" size="0.005"
+                    rgba="0.15 0.85 0.25 0.5" group="4"/>
+
+                  <body name="left_jaw_link" pos="0.0091166 0.038561 -0.01346">
+                    <inertial pos="0.00670041 -0.00150411 0.0138087" quat="0.72136 -0.228518 -0.63288 0.163957"
+                      mass="0.0425255" diaginertia="7.75345e-06 7.03403e-06 4.65332e-06"/>
+                    <joint name="left_jaw_joint" class="hx12h_gripper" axis="0 -1 0"/>
+                    <geom name="left_jaw_visual" class="visual" mesh="left_jaw_link" material="silicone_black"/>
+                    <geom name="left_jaw_carriage_col" class="finger_body" pos="0.0006 -0.0001 0.0134"
+                      size="0.0101 0.0113 0.0134"/>
+                    <geom name="left_jaw_mid_col" class="finger_body" pos="0.0174 -0.0008 0.0133"
+                      size="0.0066 0.0094 0.0133"/>
+                    <geom name="left_jaw_tip_col" class="finger_body" pos="0.0303 -0.0046 0.0132"
+                      size="0.0063 0.0056 0.0132"/>
+                    <geom name="left_pad_1" class="finger_pad" pos="0.0172 -0.0117 0.0068" size="0.0063 0.0015 0.0065"/>
+                    <geom name="left_pad_2" class="finger_pad" pos="0.0172 -0.0117 0.0199" size="0.0063 0.0015 0.0065"/>
+                    <geom name="left_pad_3" class="finger_pad" pos="0.0299 -0.0117 0.0068" size="0.0063 0.0015 0.0065"/>
+                    <geom name="left_pad_4" class="finger_pad" pos="0.0299 -0.0117 0.0199" size="0.0063 0.0015 0.0065"/>
+                  </body>
+
+                  <body name="right_jaw_link" pos="0.0081154 -0.038561 -0.013453">
+                    <inertial pos="0.00775817 0.00166551 0.0128857" quat="0.636832 -0.13668 -0.720937 0.236673"
+                      mass="0.0425247" diaginertia="7.82752e-06 7.07231e-06 4.70245e-06"/>
+                    <joint name="right_jaw_joint" class="hx12h_gripper" axis="0 1 0"/>
+                    <geom name="right_jaw_visual" class="visual" mesh="right_jaw_link" material="silicone_black"/>
+                    <geom name="right_jaw_carriage_col" class="finger_body" pos="0.0016 0.0001 0.0134"
+                      size="0.0101 0.0113 0.0134"/>
+                    <geom name="right_jaw_mid_col" class="finger_body" pos="0.0184 0.0008 0.0133"
+                      size="0.0066 0.0094 0.0133"/>
+                    <geom name="right_jaw_tip_col" class="finger_body" pos="0.0313 0.0046 0.0132"
+                      size="0.0063 0.0056 0.0132"/>
+                    <geom name="right_pad_1" class="finger_pad" pos="0.0182 0.0117 0.0068" size="0.0063 0.0015 0.0065"/>
+                    <geom name="right_pad_2" class="finger_pad" pos="0.0182 0.0117 0.0199" size="0.0063 0.0015 0.0065"/>
+                    <geom name="right_pad_3" class="finger_pad" pos="0.0309 0.0117 0.0068" size="0.0063 0.0015 0.0065"/>
+                    <geom name="right_pad_4" class="finger_pad" pos="0.0309 0.0117 0.0199" size="0.0063 0.0015 0.0065"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="link1"/>
+  </contact>
+
+  <tendon>
+    <fixed name="split">
+      <joint joint="left_jaw_joint" coef="0.5"/>
+      <joint joint="right_jaw_joint" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="left_jaw_joint" joint2="right_jaw_joint" solimp="0.95 0.99 0.001" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+    <position name="joint1" joint="joint1" class="hx30hm"/>
+    <position name="joint2" joint="joint2" class="hx65hm"/>
+    <position name="joint3" joint="joint3" class="hx30hm"/>
+    <position name="joint4" joint="joint4" class="hx30hm"/>
+    <position name="joint5" joint="joint5" class="hx12h"/>
+    <position name="gripper" tendon="split" class="hx12h_gripper"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.30 -0.80 1.10 0 0 0" ctrl="0 -0.30 -0.80 1.10 0 0"/>
+  </keyframe>
+</mujoco>
