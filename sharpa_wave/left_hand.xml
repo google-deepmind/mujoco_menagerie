@@ -42,24 +42,16 @@
     <material name="green" rgba="0.2 1 0.2 1"/>
 
     <mesh name="left_hand_C_MC_visual" file="left_hand_C_MC_visual.STL"/>
-    <mesh name="left_hand_C_MC" file="left_hand_C_MC.STL"/>
     <mesh name="left_thumb_CMC_VL" file="left_thumb_CMC_VL.STL"/>
     <mesh name="left_thumb_MC_visual" file="left_thumb_MC_visual.STL"/>
-    <mesh name="left_thumb_MC" file="left_thumb_MC.STL"/>
     <mesh name="left_thumb_MCP_VL_visual" file="left_thumb_MCP_VL_visual.STL"/>
     <mesh name="left_thumb_PP_visual" file="left_thumb_PP_visual.STL"/>
-    <mesh name="left_thumb_PP" file="left_thumb_PP.STL"/>
     <mesh name="DP_Visual_HB1_TH" file="DP_Visual_HB1_TH.STL"/>
-    <mesh name="DP_HB1_TH" file="DP_HB1_TH.STL"/>
     <mesh name="elastomer_HB1_TH" file="elastomer_HB1_TH.STL"/>
     <mesh name="left_MCP_VL_visual" file="left_MCP_VL_visual.STL"/>
-    <mesh name="MCP_VL" file="MCP_VL.STL"/>
     <mesh name="left_PP_visual" file="left_PP_visual.STL"/>
-    <mesh name="left_PP" file="left_PP.STL"/>
     <mesh name="left_MP_visual" file="left_MP_visual.STL"/>
-    <mesh name="left_MP" file="left_MP.STL"/>
     <mesh name="DP_visual_HB1_4F" file="DP_visual_HB1_4F.STL"/>
-    <mesh name="DP_HB1_4F" file="DP_HB1_4F.STL"/>
     <mesh name="elastomer_HB1_4F" file="elastomer_HB1_4F.STL"/>
     <mesh name="left_pinky_MC_visual" file="left_pinky_MC_visual.STL"/>
     <mesh name="left_pinky_MC" file="left_pinky_MC.STL"/>

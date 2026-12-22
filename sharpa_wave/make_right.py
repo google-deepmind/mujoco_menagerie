@@ -128,8 +128,8 @@ def preprocess_meshes(src_dir: Path, dst_dir: Path, force: bool):
 
   Files whose name contains ``left_`` are renamed to ``right_`` in the output;
   side-neutral filenames (e.g. ``palm000.obj``, ``elastomer_HB1_4F.STL``,
-  ``DP_HB1_TH.STL``) keep their names — the mirrored geometry just overwrites
-  in the dedicated right-side mesh dir.
+  ``DP_Visual_HB1_TH.STL``) keep their names — the mirrored geometry just
+  overwrites in the dedicated right-side mesh dir.
   """
   dst_dir.mkdir(parents=True, exist_ok=True)
   n = 0

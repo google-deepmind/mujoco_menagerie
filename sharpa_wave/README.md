@@ -93,7 +93,7 @@ Generated from `left_hand.xml` by [`make_right.py`](./make_right.py)
 `right_sharpa_wave.urdf` is authored independently of the left and uses
 divergent body-frame conventions, so it is not used here. The script:
 
-- Mirrors all 56 meshes from `assets/left/` into `assets/right/` (Y-flip
+- Mirrors all 46 meshes from `assets/left/` into `assets/right/` (Y-flip
   vertices, reverse winding) and renames `left_*` files to `right_*`.
 - Reflects the body tree through `M_y = diag(1, -1, 1)`, mirroring `pos`,
   `quat`, `ipos`, `iquat`, geom/site poses, joint `axis`, and joint `range`

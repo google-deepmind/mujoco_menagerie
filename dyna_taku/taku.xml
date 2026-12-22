@@ -110,8 +110,8 @@
         </default>
       </default>
       <default class="finger_joint">
-        <joint type="slide" armature="0.01358" frictionloss="0.2878" damping="0.01758" axis="0 1 0"/>
-        <position forcerange="-15 15" kp="400" kv="20"/>
+        <joint type="slide" armature="5.040" frictionloss="6.7375" damping="182" axis="0 1 0"/>
+        <position forcerange="-288.75 288.75" kp="22233.75" kv="504"/>
         <default class="finger_joint_active">
           <joint range="-0.0055 0.0345"/>
         </default>
