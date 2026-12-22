@@ -73,8 +73,8 @@ The model is derived from the URDF and assets published at
    - Original CAD thumb metacarpal mesh (`*_thumb_MC.STL`) with
      `maxhullvert="64"`.
    - 16-piece watertight CAD convex decomposition of the palm (14 overlapping
-     palmar tiles + 2 dorsal slabs, each ≤64 vertices) derived from
-     `left_hand_C_MC.STL`.
+     palmar tiles + 2 dorsal slabs, each 16 vertices with `maxhullvert="16"`)
+     derived from `left_hand_C_MC.STL`.
    - Fingertip capsules assigned to the `elastomer_collision` class so contact
      on the tactile pads uses the compliant solver reference.
 
