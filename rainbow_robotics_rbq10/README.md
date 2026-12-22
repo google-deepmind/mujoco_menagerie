@@ -31,6 +31,7 @@ All sources are from [RainbowRobotics/RBQ](https://github.com/RainbowRobotics/RB
    fusestatic="false"/> </mujoco>` to the URDF's `<robot>` clause (`fusestatic="false"` keeps the foot links).
 3. Loaded the URDF with `mujoco.MjModel.from_xml_path` and exported it with `mujoco.mj_saveLastXML` (MuJoCo 4.1.0).
    Body names, body frames, joint frames and inertials (`diaginertia` + `quat`) are used as exported.
+   Export noise below 1e-5 in the visual meshes' `quat` was rounded to zero.
 4. Replaced each STL visual mesh with the OBJ of the same name from `resources/meshes/rbq` (the textured
    version of the same part) and its `*_skin.png` texture. Removed the 1 mm visual spheres of the foot links.
 5. Replaced the URDF's box and cylinder collision geoms with the convex collision pieces from

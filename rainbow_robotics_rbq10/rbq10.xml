@@ -5,7 +5,6 @@
 
   <default>
     <default class="rbq10">
-      <geom friction="0.0" margin="0.001" condim="1"/>
       <default class="abduction">
         <default class="left_abduction">
           <joint axis="1 0 0" range="-0.5411 0.733" armature="0.014058265" frictionloss="0.5"/>
@@ -116,7 +115,7 @@
         <inertial pos="0.027522 -0.01681 -0.00187" quat="-0.127029 0.686557 0.171516 0.695043" mass="3.66934"
           diaginertia="0.0121511 0.0107049 0.00618655"/>
         <joint name="joint0_HRR" class="right_abduction"/>
-        <geom mesh="hip3" material="hip_material" quat="-3.67321e-06 0 0 1" class="visual"/>
+        <geom mesh="hip3" material="hip_material" quat="0 0 0 1" class="visual"/>
         <body name="HR_thigh" pos="0 -0.10285 0">
           <inertial pos="-0.004765 -0.00441 -0.06311" quat="0.714373 0.0309444 0.0112946 0.698989" mass="1.80014"
             diaginertia="0.0197858 0.0190514 0.00175271"/>
@@ -143,7 +142,7 @@
         <inertial pos="0.027522 0.01681 -0.00187" quat="0.127029 0.686557 -0.171516 0.695043" mass="3.66934"
           diaginertia="0.0121511 0.0107049 0.00618655"/>
         <joint name="joint3_HLR" class="left_abduction"/>
-        <geom mesh="hip2" material="hip_material" quat="3.26795e-07 0 0 1" class="visual"/>
+        <geom mesh="hip2" material="hip_material" quat="0 0 0 1" class="visual"/>
         <body name="HL_thigh" pos="0 0.10285 0">
           <inertial pos="-0.004765 0.00441 -0.06311" quat="0.698989 0.0112946 0.0309444 0.714373" mass="1.80014"
             diaginertia="0.0197858 0.0190514 0.00175271"/>
