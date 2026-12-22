@@ -93,7 +93,7 @@
   </worldbody>
 
   <contact>
-  <exclude body1="base_link" body2="shoulder_link"/>
+    <exclude body1="base_link" body2="shoulder_link"/>
   </contact>
 
   <actuator>
