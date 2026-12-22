@@ -1,8 +1,7 @@
 # Sharpa Wave Description (MJCF)
 
 > [!IMPORTANT]
-> Requires MuJoCo 3.1.6 or later (for the `dampratio` attribute on position
-> actuators).
+> Requires MuJoCo 3.2.0 or later (for `dampratio` and `maxhullvert`).
 
 ## Changelog
 
@@ -71,7 +70,11 @@ The model is derived from the URDF and assets published at
 5. Generated collision geometry:
    - Capsules auto-fit to the visual mesh of each finger phalange (CMC_VL,
      MCP_VL, PP, MP, DP).
-   - 32-piece VHACD convex decomposition of the palm.
+   - Original CAD thumb metacarpal mesh (`*_thumb_MC.STL`) with
+     `maxhullvert="64"`.
+   - 16-piece watertight CAD convex decomposition of the palm (14 overlapping
+     palmar tiles + 2 dorsal slabs, each ≤64 vertices) derived from
+     `left_hand_C_MC.STL`.
    - Fingertip capsules assigned to the `elastomer_collision` class so contact
      on the tactile pads uses the compliant solver reference.
 
@@ -93,7 +96,7 @@ Generated from `left_hand.xml` by [`make_right.py`](./make_right.py)
 `right_sharpa_wave.urdf` is authored independently of the left and uses
 divergent body-frame conventions, so it is not used here. The script:
 
-- Mirrors all 46 meshes from `assets/left/` into `assets/right/` (Y-flip
+- Mirrors all meshes from `assets/left/` into `assets/right/` (Y-flip
   vertices, reverse winding) and renames `left_*` files to `right_*`.
 - Reflects the body tree through `M_y = diag(1, -1, 1)`, mirroring `pos`,
   `quat`, `ipos`, `iquat`, geom/site poses, joint `axis`, and joint `range`

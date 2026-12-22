@@ -2,6 +2,20 @@
 
 All notable changes to this model will be documented in this file.
 
+## [2026-12-22]
+
+- Replaced the 32-piece VHACD palm collision decomposition (`palm000..031.obj`)
+  with a 16-piece watertight CAD convex decomposition (`palm000..015.obj`,
+  14 overlapping palmar tiles + 2 dorsal slabs, `maxhullvert="64"`) derived
+  from `left_hand_C_MC.STL` in
+  [sharpa-robotics/sharpa-urdf-usd-xml@6eea427](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/commit/6eea427eb24189519f32b9f21674cd534d3f973c)
+  and mirrored to `assets/right/palm/` via `make_right.py`.
+- Replaced the `*_thumb_MC_fit` capsule collider with the unmodified upstream
+  CAD mesh (`assets/left/left_thumb_MC.STL`, byte-identical to
+  [sharpa-robotics/sharpa-urdf-usd-xml@6eea427](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/commit/6eea427eb24189519f32b9f21674cd534d3f973c),
+  mirrored to `assets/right/right_thumb_MC.STL` via `make_right.py`) with
+  `maxhullvert="64"`.
+
 ## [2026-12-15]
 
 - Removed unused legacy collision and unreferenced `.STL` meshes from
