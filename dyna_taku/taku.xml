@@ -972,6 +972,17 @@
     <joint joint1="left_gripper_front_joint" joint2="left_gripper_rear_joint" polycoef="0 -1 0 0 0"/>
     <joint joint1="right_gripper_front_joint" joint2="right_gripper_rear_joint" polycoef="0 -1 0 0 0"/>
   </equality>
+  <tendon>
+    <fixed name="left_gripper_split" limited="false" range="-0.0055 0.0345">
+      <joint joint="left_gripper_rear_joint" coef="0.5"/>
+      <joint joint="left_gripper_front_joint" coef="-0.5"/>
+    </fixed>
+    <fixed name="right_gripper_split" limited="false" range="-0.0055 0.0345">
+      <joint joint="right_gripper_rear_joint" coef="0.5"/>
+      <joint joint="right_gripper_front_joint" coef="-0.5"/>
+    </fixed>
+  </tendon>
+
   <actuator>
     <position class="swerve_steer_joint" name="agv_right_front_steering_joint" joint="agv_right_front_steering_joint"/>
     <position class="swerve_steer_joint" name="agv_right_back_steering_joint" joint="agv_right_back_steering_joint"/>
@@ -995,7 +1006,7 @@
     <position class="left_wrist_yaw_joint" name="left_wrist_yaw_joint" joint="left_wrist_yaw_joint"/>
     <position class="wrist_pitch_joint" name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint"/>
     <position class="wrist_roll_joint" name="left_wrist_roll_joint" joint="left_wrist_roll_joint"/>
-    <position class="finger_joint_active" name="left_gripper_joint" joint="left_gripper_rear_joint"/>
+    <position class="finger_joint_active" name="left_gripper_joint" tendon="left_gripper_split"/>
     <position class="shoulder_pitch_joint" name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint"/>
     <position class="right_shoulder_roll_joint" name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint"/>
     <position class="right_shoulder_yaw_joint" name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint"/>
@@ -1003,7 +1014,7 @@
     <position class="right_wrist_yaw_joint" name="right_wrist_yaw_joint" joint="right_wrist_yaw_joint"/>
     <position class="wrist_pitch_joint" name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint"/>
     <position class="wrist_roll_joint" name="right_wrist_roll_joint" joint="right_wrist_roll_joint"/>
-    <position class="finger_joint_active" name="right_gripper_joint" joint="right_gripper_rear_joint"/>
+    <position class="finger_joint_active" name="right_gripper_joint" tendon="right_gripper_split"/>
   </actuator>
   <keyframe>
     <key name="home"
