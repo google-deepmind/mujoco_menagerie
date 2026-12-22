@@ -65,8 +65,8 @@
 
   <worldbody>
     <body name="base_link" childclass="nexarm">
-      <inertial pos="0.00214543 1.6412e-07 0.0179373" quat="0.48544 0.488683 -0.510669 0.514543" mass="0.5197065"
-        diaginertia="0.000971671 0.000727765 0.000705405"/>
+      <inertial pos="0.00208127 1.57457e-07 0.017975" quat="0.486012 0.489183 -0.510202 0.513991" mass="0.5237065"
+        diaginertia="0.000977393 0.000731281 0.000708447"/>
       <geom name="base_visual" class="visual" mesh="base_link" material="anodized_black"/>
       <geom name="base_housing_col" class="collision" type="box" pos="0 0 0.0285" size="0.0557 0.0557 0.0275"/>
       <geom name="base_collar_col" class="collision" type="cylinder" pos="0 0 0.0625" size="0.050 0.0065"/>
@@ -92,8 +92,8 @@
             size="0.0322 0.0222 0.0138"/>
 
           <body name="link3" pos="0.0348 -0.01893 0.22535">
-            <inertial pos="0.0136654 -0.0184105 -0.0711727" quat="0.99559 3.25057e-07 -0.0938158 2.29011e-05"
-              mass="0.165881" diaginertia="0.000467195 0.000458937 2.54247e-05"/>
+            <inertial pos="0.0136656 -0.0184172 -0.0711722" quat="0.995589 3.85528e-07 -0.0938187 2.27019e-05"
+              mass="0.161881" diaginertia="0.000451756 0.000443733 2.47814e-05"/>
             <!-- Upper limit reduced from 0.30 to stop link2/link4 contact -->
             <joint name="joint3" class="hx30hm" axis="0 1 0" range="-3.14 0.21" frictionloss="0.458"/>
             <geom name="link3_visual" class="visual" mesh="link3" material="anodized_charcoal"/>
