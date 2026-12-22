@@ -55,22 +55,22 @@
     <mesh name="elastomer_HB1_4F" content_type="model/stl" file="elastomer_HB1_4F.STL"/>
     <mesh name="right_pinky_MC_visual" content_type="model/stl" file="right_pinky_MC_visual.STL"/>
     <mesh name="right_pinky_MC" content_type="model/stl" file="right_pinky_MC.STL"/>
-    <mesh name="palm000" content_type="model/obj" file="palm/palm000.obj" maxhullvert="64"/>
-    <mesh name="palm001" content_type="model/obj" file="palm/palm001.obj" maxhullvert="64"/>
-    <mesh name="palm002" content_type="model/obj" file="palm/palm002.obj" maxhullvert="64"/>
-    <mesh name="palm003" content_type="model/obj" file="palm/palm003.obj" maxhullvert="64"/>
-    <mesh name="palm004" content_type="model/obj" file="palm/palm004.obj" maxhullvert="64"/>
-    <mesh name="palm005" content_type="model/obj" file="palm/palm005.obj" maxhullvert="64"/>
-    <mesh name="palm006" content_type="model/obj" file="palm/palm006.obj" maxhullvert="64"/>
-    <mesh name="palm007" content_type="model/obj" file="palm/palm007.obj" maxhullvert="64"/>
-    <mesh name="palm008" content_type="model/obj" file="palm/palm008.obj" maxhullvert="64"/>
-    <mesh name="palm009" content_type="model/obj" file="palm/palm009.obj" maxhullvert="64"/>
-    <mesh name="palm010" content_type="model/obj" file="palm/palm010.obj" maxhullvert="64"/>
-    <mesh name="palm011" content_type="model/obj" file="palm/palm011.obj" maxhullvert="64"/>
-    <mesh name="palm012" content_type="model/obj" file="palm/palm012.obj" maxhullvert="64"/>
-    <mesh name="palm013" content_type="model/obj" file="palm/palm013.obj" maxhullvert="64"/>
-    <mesh name="palm014" content_type="model/obj" file="palm/palm014.obj" maxhullvert="64"/>
-    <mesh name="palm015" content_type="model/obj" file="palm/palm015.obj" maxhullvert="64"/>
+    <mesh name="palm000" content_type="model/obj" file="palm/palm000.obj" maxhullvert="16"/>
+    <mesh name="palm001" content_type="model/obj" file="palm/palm001.obj" maxhullvert="16"/>
+    <mesh name="palm002" content_type="model/obj" file="palm/palm002.obj" maxhullvert="16"/>
+    <mesh name="palm003" content_type="model/obj" file="palm/palm003.obj" maxhullvert="16"/>
+    <mesh name="palm004" content_type="model/obj" file="palm/palm004.obj" maxhullvert="16"/>
+    <mesh name="palm005" content_type="model/obj" file="palm/palm005.obj" maxhullvert="16"/>
+    <mesh name="palm006" content_type="model/obj" file="palm/palm006.obj" maxhullvert="16"/>
+    <mesh name="palm007" content_type="model/obj" file="palm/palm007.obj" maxhullvert="16"/>
+    <mesh name="palm008" content_type="model/obj" file="palm/palm008.obj" maxhullvert="16"/>
+    <mesh name="palm009" content_type="model/obj" file="palm/palm009.obj" maxhullvert="16"/>
+    <mesh name="palm010" content_type="model/obj" file="palm/palm010.obj" maxhullvert="16"/>
+    <mesh name="palm011" content_type="model/obj" file="palm/palm011.obj" maxhullvert="16"/>
+    <mesh name="palm012" content_type="model/obj" file="palm/palm012.obj" maxhullvert="16"/>
+    <mesh name="palm013" content_type="model/obj" file="palm/palm013.obj" maxhullvert="16"/>
+    <mesh name="palm014" content_type="model/obj" file="palm/palm014.obj" maxhullvert="16"/>
+    <mesh name="palm015" content_type="model/obj" file="palm/palm015.obj" maxhullvert="16"/>
   </asset>
 
   <worldbody>

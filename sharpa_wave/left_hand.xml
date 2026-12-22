@@ -56,22 +56,22 @@
     <mesh name="elastomer_HB1_4F" file="elastomer_HB1_4F.STL"/>
     <mesh name="left_pinky_MC_visual" file="left_pinky_MC_visual.STL"/>
     <mesh name="left_pinky_MC" file="left_pinky_MC.STL"/>
-    <mesh name="palm000" file="palm/palm000.obj" maxhullvert="64"/>
-    <mesh name="palm001" file="palm/palm001.obj" maxhullvert="64"/>
-    <mesh name="palm002" file="palm/palm002.obj" maxhullvert="64"/>
-    <mesh name="palm003" file="palm/palm003.obj" maxhullvert="64"/>
-    <mesh name="palm004" file="palm/palm004.obj" maxhullvert="64"/>
-    <mesh name="palm005" file="palm/palm005.obj" maxhullvert="64"/>
-    <mesh name="palm006" file="palm/palm006.obj" maxhullvert="64"/>
-    <mesh name="palm007" file="palm/palm007.obj" maxhullvert="64"/>
-    <mesh name="palm008" file="palm/palm008.obj" maxhullvert="64"/>
-    <mesh name="palm009" file="palm/palm009.obj" maxhullvert="64"/>
-    <mesh name="palm010" file="palm/palm010.obj" maxhullvert="64"/>
-    <mesh name="palm011" file="palm/palm011.obj" maxhullvert="64"/>
-    <mesh name="palm012" file="palm/palm012.obj" maxhullvert="64"/>
-    <mesh name="palm013" file="palm/palm013.obj" maxhullvert="64"/>
-    <mesh name="palm014" file="palm/palm014.obj" maxhullvert="64"/>
-    <mesh name="palm015" file="palm/palm015.obj" maxhullvert="64"/>
+    <mesh name="palm000" file="palm/palm000.obj" maxhullvert="16"/>
+    <mesh name="palm001" file="palm/palm001.obj" maxhullvert="16"/>
+    <mesh name="palm002" file="palm/palm002.obj" maxhullvert="16"/>
+    <mesh name="palm003" file="palm/palm003.obj" maxhullvert="16"/>
+    <mesh name="palm004" file="palm/palm004.obj" maxhullvert="16"/>
+    <mesh name="palm005" file="palm/palm005.obj" maxhullvert="16"/>
+    <mesh name="palm006" file="palm/palm006.obj" maxhullvert="16"/>
+    <mesh name="palm007" file="palm/palm007.obj" maxhullvert="16"/>
+    <mesh name="palm008" file="palm/palm008.obj" maxhullvert="16"/>
+    <mesh name="palm009" file="palm/palm009.obj" maxhullvert="16"/>
+    <mesh name="palm010" file="palm/palm010.obj" maxhullvert="16"/>
+    <mesh name="palm011" file="palm/palm011.obj" maxhullvert="16"/>
+    <mesh name="palm012" file="palm/palm012.obj" maxhullvert="16"/>
+    <mesh name="palm013" file="palm/palm013.obj" maxhullvert="16"/>
+    <mesh name="palm014" file="palm/palm014.obj" maxhullvert="16"/>
+    <mesh name="palm015" file="palm/palm015.obj" maxhullvert="16"/>
   </asset>
 
   <worldbody>

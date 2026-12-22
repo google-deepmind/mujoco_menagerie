@@ -4,6 +4,9 @@ All notable changes to this model will be documented in this file.
 
 ## [2026-12-22]
 
+- Reduced the 16 CAD palm convex hulls (`palm000..015.obj`) directly from
+  `left_hand_C_MC.STL` to 16 vertices each (`maxhullvert="16"`) for faster
+  GPU collision throughput and exact single-stage hull reduction.
 - Replaced the 32-piece VHACD palm collision decomposition (`palm000..031.obj`)
   with a 16-piece watertight CAD convex decomposition (`palm000..015.obj`,
   14 overlapping palmar tiles + 2 dorsal slabs, `maxhullvert="64"`) derived
