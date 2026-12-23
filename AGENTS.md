@@ -42,7 +42,7 @@ uv run --with mujoco python -m mujoco.viewer --mjcf <model_dir>/scene.xml
 - **Issue first**: Open an issue before major changes or new models (per [CONTRIBUTING.md](CONTRIBUTING.md)) and reference it with `Fixes: #<issue>`.
 - **Fork branches only**: Push branches to your own fork, not directly to `google-deepmind/mujoco_menagerie`.
 - **No AI co-authors**: Never add AI assistants (e.g. Claude, Codex) as commit co-authors. The `cla/google` check requires every commit author and co-author to have signed the Google CLA, and AI tools cannot sign it.
-- **Keep PRs scoped**: In a model PR, do not modify unrelated model directories, `.gitignore`, or the root `CHANGELOG.md` (use `<model_dir>/CHANGELOG.md` for model-specific changes; root `CHANGELOG.md` is for repo-wide changes only).
+- **Keep PRs scoped**: Prefer one new model directory per PR (avoid duplicating shared meshes across sibling variant directories). In a model PR, do not modify unrelated model directories, `.gitignore`, or the root `CHANGELOG.md` (use `<model_dir>/CHANGELOG.md` for model-specific changes; root `CHANGELOG.md` is for repo-wide changes only).
 - **No breaking in-place renames**: Never rename bodies, joints, actuators, sites, or keyframes in an existing model directory if it could break downstream users. Ship a new versioned directory (e.g. `franka_fr3_v2`, `robotiq_2f85_v4`) instead.
 - **Keep `test/model_test.py` model-agnostic**: Never add single-robot test cases to `test/model_test.py`.
 - **Explicit UTF-8 in Python tooling**: When editing `*.py` tooling, always pass `encoding='utf-8'` to `read_text()` / `write_text()` so non-UTF-8 locales (e.g. Windows `cp1252`) do not crash on non-ASCII characters in `LICENSE` files.
@@ -55,13 +55,15 @@ Required files in `<model_dir>/` (checked by `test/model_dir_test.py`):
 
 - `<model>.xml`: Standalone robot MJCF.
 - `scene.xml`: Scene that includes `<model>.xml` with floor, skybox, and lighting. If a directory ships multiple `scene_<variant>.xml` files and no `scene.xml`, declare the default in `catalog.PREVIEW_OVERRIDES`.
-- `<model>.png`: Unclipped hero screenshot of `scene.xml` rendered with MuJoCo's Filament renderer.
-- `assets/`: Visual (`.obj`) and collision (`.stl` or `.obj`) meshes.
-- `README.md`: First line must be `# <Human-Readable Name> Description (MJCF)` (`catalog.display_name` strips the suffix unless overridden in `DISPLAY_NAME_OVERRIDE`). Link to `[LICENSE](LICENSE)` (not `LICENSE.txt`).
+- `<model>.png`: Unclipped hero screenshot of `scene.xml` rendered with MuJoCo's Filament renderer. No extra props or clutter.
+- `assets/`: Visual (`.obj`) and collision (`.stl` or `.obj`) meshes. Decimate CAD exports; as a ballpark, keep a model directory under roughly 30 MB and visual meshes ≤1–2 MB.
+- `README.md`: First line must be `# <Human-Readable Name> Description (MJCF)` (`catalog.display_name` strips the suffix unless overridden in `DISPLAY_NAME_OVERRIDE`). Link to `[LICENSE](LICENSE)` (not `LICENSE.txt`). Reference the OEM's original CAD or URDF (if available); avoid undocumented custom or manual processes (see Section 2, step 5).
 - `CHANGELOG.md`: Dated headings `## [YYYY-MM-DD]` (never `## Unreleased`). Collapse initial model additions into a single initial-release entry.
 - `LICENSE`: Exact filename `LICENSE` (never `LICENSE.txt` or `LICENSE.md`) containing the full upstream license text (`catalog.detect_license` recognizes Apache-2.0, BSD-2/3-Clause(-Clear), and MIT).
 
 ### 2. URDF to MJCF Conversion
+
+Prefer deriving from the OEM's primary source of truth (if available; typically the URDF, even when an MJCF also exists) so the conversion is reproducible from a pinned commit.
 
 Do **not** manually transcribe link masses, inertia tensors, or body transforms from a URDF into MJCF:
 
@@ -69,15 +71,18 @@ Do **not** manually transcribe link masses, inertia tensors, or body transforms 
 2. Convert `.dae` (COLLADA) visual meshes to `.obj` (MuJoCo's URDF compiler supports `.stl` and `.obj`, not `.dae`), and split multi-material `.obj` files with [`obj2mjcf`](https://github.com/kevinzakka/obj2mjcf).
 3. Insert `<mujoco><compiler meshdir="assets" discardvisual="false" balanceinertia="true" strippath="true"/></mujoco>` inside the URDF's `<robot>` block.
 4. Load the URDF with `mujoco.MjModel.from_xml_path("robot.urdf")` and export via `mujoco.mj_saveLastXML("robot.xml", model)` to get canonical body frames and diagonal inertias (`diaginertia` + `quat`).
-5. Document the exact derivation steps (upstream repo URL and commit/tag) in `<model_dir>/README.md`. Explicitly explain any non-upstream offsets or design choices, and state when joint `damping`/`armature`/`frictionloss` or actuator gains are not system-identified.
+5. Document the exact derivation steps (upstream repo URL, source file path, and commit SHA) in `<model_dir>/README.md`, including any mesh decimation method/parameters and the rationale and estimation method for any overridden upstream masses or inertias. Explicitly explain any non-upstream offsets or design choices, and state when joint `damping`/`armature`/`frictionloss` or actuator gains are not system-identified.
 
 ### 3. MJCF Conventions & Frequent Pitfalls
 
 - **Element ordering & defaults**: Place `<compiler angle="radian" meshdir="assets" autolimits="true"/>` and `<option>` at the top of `<model>.xml` (order: `compiler`, `option`, `default`, `asset`, `worldbody`, `contact`, `tendon`/`equality`, `actuator`, `sensor`, `keyframe`). Wrap shared defaults in a robot-specific `<default class="<model>">` (not generic `robot`) with `childclass="<model>"` on the root body, plus `visual` (`type="mesh" contype="0" conaffinity="0" group="2"`) and `collision` (`group="3"`) sub-classes.
 - **No `<light>` in base robot XMLs**: All non-`scene*` XMLs must define zero `<light>` elements (enforced by `test_no_lights_in_base_xml`). Place simple static `<worldbody>` lights in `scene*.xml` without `spotlight`, `targetbodycom`, or `trackcom`.
 - **Scene `<statistic>` tags**: Do not set arbitrary `<statistic center="..."/>` overrides; let MuJoCo auto-frame the view. Only set `extent` for scenes with finite floor boundaries or heightfields, not infinite groundplanes.
-- **Collision geometries & mass**: Do not disable self-collisions wholesale. Prefer simple primitives (`capsule`, `cylinder`, `box`, `sphere`) or simplified `group="3"` collision meshes. Ensure collision geoms do not double-count body mass (use explicit `<inertial>` or `mass="0"` where appropriate) and do not dip below the floor (`z=0`) at `qpos0` or `home`.
+- **Collision geometries & mass**: Do not disable self-collisions wholesale. Prefer simple primitives (`capsule`, `cylinder`, `box`, `sphere`) or simplified `group="3"` collision meshes (include a screenshot of hand-fitted primitives in the PR, and verify grippers can grasp and lift objects). Ensure collision geoms do not double-count body mass (use explicit `<inertial>` or `mass="0"` where appropriate) and do not dip below the floor (`z=0`) at `qpos0` or `home`.
 - **Contact `<exclude>` rules**: MuJoCo's default `filterparent="enable"` filters contacts between a body and its parent **unless the parent is welded to the world**. Do not add `<exclude>` entries between moving parent-child links. Add `<exclude>` for an adjacent pair only when the parent is fixed to the world (e.g. a jointless `base_link` and its first moving link) and their geoms touch within joint limits, or for non-adjacent bodies whose collision geoms legitimately overlap.
+- **Verify each `<exclude>`**: Both bodies must have collision geoms, and removing the exclude must produce contact at a pose within joint limits.
+- **Cameras**: `euler` is in radians under `<compiler angle="radian"/>`, and `target` is ignored under `mode="track"`.
+- **Minor cleanups (nits)**: Remove unused `<asset>` entries and default-valued attributes (including `ctrllimited="true"` under `autolimits="true"`) unless they override an inherited default class. With `condim="3"`, set one `friction` value (e.g. `friction="0.8"`), not three. Round export noise in axis-aligned `quat`s (e.g. `-3.67e-06 0 0 1` to `0 0 0 1`). Put a fixed camera's pose on the `<camera>` itself rather than on an empty wrapper body. Keep the actuators and sensors listed in `README.md` in sync with the XML.
 - **Actuator force limits**: Put effort limits on `<actuator>` via `forcerange` (with `autolimits="true"`), never legacy `actuatorfrcrange` on `<joint>`.
 - **Gravity compensation (`gravcomp`)**: If the real arm has onboard gravity compensation, set `gravcomp="1"` on its link bodies so position actuators do not sag under gravity at `home`.
 - **Joint limits, sites & keyframes**:
@@ -96,9 +101,9 @@ Do **not** manually transcribe link masses, inertia tensors, or body transforms 
 When reviewing a PR (or self-reviewing before opening one), check both automated gates and common manual catches:
 
 1. **Automated checks**: `make all` passes (`make check`, `make test`, `make python-test`) and `cla/google` passes (no AI co-authors in commit trailers).
-2. **Physics beyond the 0.1 s CI test**: Hold the `home` keyframe for several seconds (no contacts, warnings, or gravity sag), sweep random in-range actuator targets (stable gains), and verify floor clearance (`ncon == 0` at `qpos0`/`home`) and expected total mass/inertia (no mass double-counting).
+2. **Physics beyond the 0.1 s CI test**: Hold the `home` keyframe for several seconds (no warnings, gravity sag, or unintended contacts), sweep random in-range actuator targets (stable gains), and verify floor clearance (`ncon == 0` at `qpos0`/`home`) and expected total mass/inertia (no mass double-counting).
 3. **Provenance & MJCF quality**:
-   - Derived via MuJoCo's URDF compiler rather than hand-transcribed; non-upstream offsets and non-sysid parameters documented in `README.md`.
+   - `README.md` references the OEM's original CAD/URDF (if available, at a pinned commit/release), derives MJCF via MuJoCo's URDF compiler rather than hand-transcribing, and documents all custom/manual processing steps, non-upstream offsets, and non-sysid parameters (be skeptical of undocumented custom/manual edits).
    - Zero `<light>` elements in base XMLs; no arbitrary `<statistic center="..."/>` or tracking spotlights in `scene*.xml`.
    - `<compiler>`/`<option>` at top, robot-specific `<default class="...">`, `forcerange` on actuators (not `actuatorfrcrange` on joints), single `attachment_site` (no duplicate flange site), `gravcomp="1"` if hardware supports it.
    - No wholesale self-collision disabling; `<exclude>` only for fixed-base-to-first-link or legitimately overlapping non-adjacent pairs.
