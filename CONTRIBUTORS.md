@@ -22,6 +22,7 @@ Built by the Google DeepMind team with contributions from the open-source commun
 - [Andreas Kuhner](https://github.com/AndreasKuhner)
 - [Andrew Luo](https://github.com/Andrew-Luo1)
 - [Ayzaan Wahid](https://github.com/ayzaan)
+- [BasuHela](https://github.com/BasuHela)
 - [Chenhui Zuo](https://github.com/zchJo)
 - [Chi-Tao Kuan](https://github.com/ctkuan-flexiv)
 - [Chintan Desai](https://github.com/hello-chintan)
