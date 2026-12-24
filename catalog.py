@@ -43,6 +43,7 @@ DISPLAY_NAME_OVERRIDE = {
   'ufactory_xarm7/hand': 'xarm7 Gripper',
   'franka_fr3_v2/fr3v2': 'Franka Robotics FR3 v2',
   'robotiq_2f85_v4/2f85': 'Robotiq 2F-85 v4',
+  'rainbow_robotics_rbq10/rbq10_wheel': 'Rainbow Robotics RBQ-10 Wheel',
 }
 
 
@@ -148,6 +149,7 @@ MODEL_MAP = {
   'dyna_taku/taku': ModelType.MOBILE_MANIPULATOR,
   'rainbow_robotics_rbq10/rbq10': ModelType.QUADRUPED,
   'hiwonder_nexarm/nexarm': ModelType.ARM,
+  'rainbow_robotics_rbq10/rbq10_wheel': ModelType.QUADRUPED,
 }
 
 
@@ -168,6 +170,7 @@ PREVIEW_OVERRIDES = {
   'ms_human_700/MS-Human-700': 'ms_human_700/scene.xml',
   'rainbow_robotics_rby1/rby1a_1.2': 'rainbow_robotics_rby1/scene_rby1a_1.2.xml',
   'tetheria_aero_hand_open/right_hand': 'tetheria_aero_hand_open/scene_right.xml',
+  'rainbow_robotics_rbq10/rbq10_wheel': 'rainbow_robotics_rbq10/scene_wheel.xml',
 }
 
 
