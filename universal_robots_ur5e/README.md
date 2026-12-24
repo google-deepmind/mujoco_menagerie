@@ -35,6 +35,14 @@ description](https://github.com/ros-industrial/universal_robot/tree/kinetic-deve
 8. Added home joint configuration as a `keyframe`.
 9. Manually designed collision geometries.
 10. Added `scene.xml` which includes the robot, with a textured ground plane, skybox and haze.
+11. Replaced the mass, center of mass and inertia of the six arm links with
+    Universal Robots' own values. The URDF above has the masses of the older UR5
+    and models every link as a uniform cylinder. The new values come from the URDF
+    of [Universal_Robots_ROS2_Description
+    4.4.1](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/4.4.1)
+    (`ur_type:=ur5e`), compiled with MuJoCo. Its link frames are rotated by
+    multiples of 90° and shifted along the joint axes compared to the body frames
+    here, so each inertial was transformed accordingly.
 
 ## License
 
