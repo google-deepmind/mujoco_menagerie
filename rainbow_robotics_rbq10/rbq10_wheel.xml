@@ -134,8 +134,8 @@
           <geom mesh="thigh_collision_0" class="rigid"/>
           <geom mesh="thigh_collision_1" class="rigid"/>
           <body name="HR_calf" pos="0 0 -0.33">
-            <inertial pos="0.00256 -0.041344 -0.243213" quat="0.646868 -0.0565332 0.0907625 0.755068" mass="1.68586"
-              diaginertia="0.017352 0.0169349 0.00171948"/>
+            <inertial pos="0.00256 -0.041344 -0.243213" quat="0.646868 -0.0565332 0.0907625 0.755068" mass="1.88706"
+              diaginertia="0.0194229 0.018956 0.00192469"/>
             <joint name="joint2_HRK" class="knee"/>
             <geom mesh="calf_wheel_right" material="calf_material" class="visual"/>
             <geom mesh="calf_wheel_right_collision_0" class="rigid"/>
@@ -164,8 +164,8 @@
           <geom mesh="thigh_collision_0" class="rigid"/>
           <geom mesh="thigh_collision_1" class="rigid"/>
           <body name="HL_calf" pos="0 0 -0.33">
-            <inertial pos="0.00256 0.041344 -0.243213" quat="0.755068 0.0907625 -0.0565332 0.646868" mass="1.68586"
-              diaginertia="0.017352 0.0169349 0.00171948"/>
+            <inertial pos="0.00256 0.041344 -0.243213" quat="0.755068 0.0907625 -0.0565332 0.646868" mass="1.88706"
+              diaginertia="0.0194229 0.018956 0.00192469"/>
             <joint name="joint5_HLK" class="knee"/>
             <geom mesh="calf_wheel_left" material="calf_material" class="visual"/>
             <geom mesh="calf_wheel_left_collision_0" class="rigid"/>
@@ -194,8 +194,8 @@
           <geom mesh="thigh_collision_0" class="rigid"/>
           <geom mesh="thigh_collision_1" class="rigid"/>
           <body name="FR_calf" pos="0 0 -0.33">
-            <inertial pos="0.00256 -0.041344 -0.243213" quat="0.646868 -0.0565332 0.0907625 0.755068" mass="1.68586"
-              diaginertia="0.017352 0.0169349 0.00171948"/>
+            <inertial pos="0.00256 -0.041344 -0.243213" quat="0.646868 -0.0565332 0.0907625 0.755068" mass="1.88706"
+              diaginertia="0.0194229 0.018956 0.00192469"/>
             <joint name="joint8_FRK" class="knee"/>
             <geom mesh="calf_wheel_right" material="calf_material" class="visual"/>
             <geom mesh="calf_wheel_right_collision_0" class="rigid"/>
@@ -224,8 +224,8 @@
           <geom mesh="thigh_collision_0" class="rigid"/>
           <geom mesh="thigh_collision_1" class="rigid"/>
           <body name="FL_calf" pos="0 0 -0.33">
-            <inertial pos="0.00256 0.041344 -0.243213" quat="0.755068 0.0907625 -0.0565332 0.646868" mass="1.68586"
-              diaginertia="0.017352 0.0169349 0.00171948"/>
+            <inertial pos="0.00256 0.041344 -0.243213" quat="0.755068 0.0907625 -0.0565332 0.646868" mass="1.88706"
+              diaginertia="0.0194229 0.018956 0.00192469"/>
             <joint name="joint11_FLK" class="knee"/>
             <geom mesh="calf_wheel_left" material="calf_material" class="visual"/>
             <geom mesh="calf_wheel_left_collision_0" class="rigid"/>

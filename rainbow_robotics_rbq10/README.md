@@ -20,7 +20,7 @@ The package has two models:
 | Model | Scene | Description |
 | --- | --- | --- |
 | `rbq10.xml` | `scene.xml` | RBQ-10 with point feet (12 joints, 40.68 kg) |
-| `rbq10_wheel.xml` | `scene_wheel.xml` | RBQ-10 with a driven wheel on each leg (16 joints, 50.22 kg) |
+| `rbq10_wheel.xml` | `scene_wheel.xml` | RBQ-10 with a driven wheel on each leg (16 joints, 51.02 kg) |
 
 <p float="left">
   <img src="rbq10.png" width="400">
@@ -77,11 +77,15 @@ All sources are from [RainbowRobotics/RBQ](https://github.com/RainbowRobotics/RB
    [`resources/model/rbq/rbq_wheel.xml`](https://github.com/RainbowRobotics/RBQ/blob/v1.2612.1/resources/model/rbq/rbq_wheel.xml).
    The wheel contact uses the same friction (0.8) but `condim="3"` instead of `condim="6"`, so the wheels have no
    torsional or rolling friction.
-5. Added joint position, velocity and actuator-force sensors for the four wheel joints as well (53 sensors in total).
+5. Raised the calf mass from the URDF's 1.686 kg to 1.887 kg, so that calf and wheel together weigh 3.10 kg, the module
+   mass in the robot's own configuration. The URDF is 0.20 kg per leg lighter. The wheel mass and the calf's center
+   of mass are the URDF's; the calf inertia is scaled by the mass ratio (1.119).
+6. Added joint position, velocity and actuator-force sensors for the four wheel joints as well (53 sensors in total).
 
 ## Model notes
 
-1. Body masses are the URDF's (trunk 16.758 kg, total 40.68 kg).
+1. Body masses are the URDF's (trunk 16.758 kg, total 40.68 kg). In `rbq10_wheel.xml` only the calf mass differs
+   (see step 5 of the wheeled variant).
 2. The twelve leg joints are driven by torque (`motor`) actuators. This matches the real robot, whose motor drives
    close the loop themselves: `tau = kp * (q_ref - q) + kd * (dq_ref - dq) + tau_ff`, with gains set per motion by
    the host. Run the same PD law in your controller and write the result to `ctrl`.
