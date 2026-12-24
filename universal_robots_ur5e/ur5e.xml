@@ -65,14 +65,16 @@
       <geom mesh="base_0" material="black" class="visual"/>
       <geom mesh="base_1" material="jointgray" class="visual"/>
       <body name="shoulder_link" pos="0 0 0.163">
-        <inertial mass="3.7" pos="0 0 0" diaginertia="0.0102675 0.0102675 0.00666"/>
+        <inertial mass="3.761" pos="0 0.00193 -0.02561" quat="0.73527 0.287588 -0.218944 0.573354"
+          diaginertia="0.00703079 0.0070003 0.00602478"/>
         <joint name="shoulder_pan_joint" class="size3" axis="0 0 1"/>
         <geom mesh="shoulder_0" material="urblue" class="visual"/>
         <geom mesh="shoulder_1" material="black" class="visual"/>
         <geom mesh="shoulder_2" material="jointgray" class="visual"/>
         <geom class="collision" size="0.06 0.06" pos="0 0 -0.04"/>
         <body name="upper_arm_link" pos="0 0.138 0" quat="1 0 1 0">
-          <inertial mass="8.393" pos="0 0 0.2125" diaginertia="0.133886 0.133886 0.0151074"/>
+          <inertial mass="8.058" pos="0 -0.02464 0.2125" quat="1 -8.81365e-06 8.46924e-05 0.000642729"
+            diaginertia="0.333881 0.332472 0.0150588"/>
           <joint name="shoulder_lift_joint" class="size3"/>
           <geom mesh="upperarm_0" material="linkgray" class="visual"/>
           <geom mesh="upperarm_1" material="black" class="visual"/>
@@ -81,7 +83,8 @@
           <geom class="collision" pos="0 -0.04 0" quat="1 1 0 0" size="0.06 0.06"/>
           <geom class="collision" size="0.05 0.2" pos="0 0 0.2"/>
           <body name="forearm_link" pos="0 -0.131 0.425">
-            <inertial mass="2.275" pos="0 0 0.196" diaginertia="0.0311796 0.0311796 0.004095"/>
+            <inertial mass="2.846" pos="0 0.0195 0.2422" quat="0.999884 -0.00920819 0.000202091 0.0121281"
+              diaginertia="0.0787927 0.0785102 0.00397103"/>
             <joint name="elbow_joint" class="size3_limited"/>
             <geom mesh="forearm_0" material="urblue" class="visual"/>
             <geom mesh="forearm_1" material="linkgray" class="visual"/>
@@ -90,14 +93,16 @@
             <geom class="collision" pos="0 0.08 0" quat="1 1 0 0" size="0.055 0.06"/>
             <geom class="collision" size="0.038 0.19" pos="0 0 0.2"/>
             <body name="wrist_1_link" pos="0 0 0.392" quat="1 0 1 0">
-              <inertial mass="1.219" pos="0 0.127 0" diaginertia="0.0025599 0.0025599 0.0021942"/>
+              <inertial mass="1.37" pos="0 0.1252 0.01634" quat="0.960609 0.277707 0.00515029 -0.00913581"
+                diaginertia="0.00165502 0.00142363 0.00119868"/>
               <joint name="wrist_1_joint" class="size1"/>
               <geom mesh="wrist1_0" material="black" class="visual"/>
               <geom mesh="wrist1_1" material="urblue" class="visual"/>
               <geom mesh="wrist1_2" material="jointgray" class="visual"/>
               <geom class="collision" pos="0 0.05 0" quat="1 1 0 0" size="0.04 0.07"/>
               <body name="wrist_2_link" pos="0 0.127 0">
-                <inertial mass="1.219" pos="0 0 0.1" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                <inertial mass="1.3" pos="0 0.01634 0.0982" quat="0.759847 0.649632 -0.0119443 0.0216264"
+                  diaginertia="0.00135637 0.00128607 0.00095814"/>
                 <joint name="wrist_2_joint" axis="0 0 1" class="size1"/>
                 <geom mesh="wrist2_0" material="black" class="visual"/>
                 <geom mesh="wrist2_1" material="urblue" class="visual"/>
@@ -105,8 +110,8 @@
                 <geom class="collision" size="0.04 0.06" pos="0 0 0.04"/>
                 <geom class="collision" pos="0 0.02 0.1" quat="1 1 0 0" size="0.04 0.04"/>
                 <body name="wrist_3_link" pos="0 0 0.1">
-                  <inertial mass="0.1889" pos="0 0.0771683 0" quat="1 0 0 1"
-                    diaginertia="0.000132134 9.90863e-05 9.90863e-05"/>
+                  <inertial mass="0.365" pos="0 0.098441 0" quat="0.502794 0.495973 0.490358 0.510644"
+                    diaginertia="0.000257573 0.000189069 0.000186938"/>
                   <joint name="wrist_3_joint" class="size1"/>
                   <geom material="linkgray" mesh="wrist3" class="visual"/>
                   <geom class="eef_collision" pos="0 0.08 0" quat="1 1 0 0" size="0.04 0.02"/>
