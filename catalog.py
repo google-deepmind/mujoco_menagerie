@@ -148,6 +148,7 @@ MODEL_MAP = {
   'dyna_taku/taku': ModelType.MOBILE_MANIPULATOR,
   'rainbow_robotics_rbq10/rbq10': ModelType.QUADRUPED,
   'hiwonder_nexarm/nexarm': ModelType.ARM,
+  'odri_solo12/solo12': ModelType.QUADRUPED,
 }
 
 
