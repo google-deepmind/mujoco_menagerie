@@ -2,6 +2,10 @@
 
 All notable changes to this model will be documented in this file.
 
+## [2026-12-28]
+
+- Set the integrator to `implicitfast`, as in `franka_fr3`.
+
 ## [2026-11-07]
 
 - Initial release of the Franka Robotics FR3 Duo MJCF model.
