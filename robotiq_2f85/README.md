@@ -32,6 +32,7 @@ description](https://github.com/ros-industrial/robotiq/tree/kinetic-devel/roboti
 7. Added `impratio=10` for better noslip.
 8. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze.
 9. Added hanging box to `scene.xml`.
+10. Added a spring on the tilt of each fingertip. The stiffness was chosen in simulation, not identified on hardware.
 
 ## License
 
