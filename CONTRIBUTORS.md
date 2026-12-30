@@ -29,6 +29,7 @@ Built by the Google DeepMind team with contributions from the open-source commun
 - [Dada Tian](https://github.com/lonelyfluency)
 - [eclare](https://github.com/eclare)
 - [Eugene Frizza](https://github.com/eufrizz)
+- [Felix Wang](https://github.com/FelixW1020)
 - [Geuntae Kim](https://github.com/gnteKim)
 - [Hanah Jang](https://github.com/hanah-jang)
 - [Haochen Shi](https://github.com/hshi74)
