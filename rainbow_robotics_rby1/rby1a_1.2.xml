@@ -289,16 +289,15 @@
                     <geom size="0.075 0.035" pos="-0.015 -0.018 -0.008" quat="0.707105 0 0.707108 0"
                       class="in-model-collision"/>
                     <body name="link_left_arm_1" quat="0.984808 -0.173648 0 0">
-                      <inertial pos="-0.0018347 0.00040596 -0.0100873" quat="0.701113 -0.0246572 -0.049881 0.710875"
-                        mass="1.88139" diaginertia="0.00355382 0.00296561 0.0022966"/>
+                      <inertial pos="-0.00307855 0.00124741 -0.01294324" mass="2.27287031"
+                        fullinertia="0.0038849 0.00447034 0.00288341 -0.00001477 0.00011465 0.00010023"/>
                       <joint name="left_arm_1" pos="0 0 0" axis="1 0 0" limited="true" range="-0.05 3.14159"/>
                       <geom material="10,10,10" mesh="LINK_15" class="visual"/>
                       <geom mesh="LINK_15" class="in-model-collision"/>
                       <geom size="0.05 0.1" pos="0 0 -0.1" class="in-model-collision"/>
                       <body name="link_left_arm_2">
-                        <inertial pos="0.00066086 -0.00038583 -0.15743"
-                          quat="0.999413 -0.00635373 -0.0335732 -0.00246859" mass="2.35634"
-                          diaginertia="0.00845197 0.00802394 0.00293109"/>
+                        <inertial pos="0.00115434 0.00196635 -0.16192524" mass="2.46909439"
+                          fullinertia="0.00980269 0.0092456 0.00329867 -0.00005871 0.00051888 0.00045932"/>
                         <joint name="left_arm_2" pos="0 0 0" axis="0 0 1" limited="true" range="-2.0944 2.0944"/>
                         <geom mesh="LINK_16_0" material="254,254,255" class="visual"/>
                         <geom mesh="LINK_16_1" material="10,10,10" class="visual"/>
@@ -307,8 +306,8 @@
                         <geom size="0.05 0.04" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0"
                           class="in-model-collision"/>
                         <body name="link_left_arm_3" pos="0.031 0 -0.276">
-                          <inertial pos="-0.015653 0.00793126 -0.0499794" quat="0.977098 -0.0897025 0.113811 -0.15582"
-                            mass="2.00906" diaginertia="0.00798526 0.00783637 0.00146823"/>
+                          <inertial pos="-0.01603135 0.00692891 -0.04549811" mass="2.26099493"
+                            fullinertia="0.00822606 0.0084487 0.00236614 -0.0002762 -0.0015657 -0.00076157"/>
                           <joint name="left_arm_3" pos="0 0 0" axis="0 1 0" limited="true" range="-2.61799 0.01"/>
                           <geom mesh="LINK_17_0" material="254,254,255" class="visual"/>
                           <geom mesh="LINK_17_1" material="10,10,10" class="visual"/>
@@ -323,8 +322,8 @@
                             <geom mesh="LINK_18" class="in-model-collision"/>
                             <geom size="0.035 0.0475" pos="0 0.038 0.0175" class="in-model-collision"/>
                             <body name="link_left_arm_5">
-                              <inertial pos="0.00592398 -0.01167056 -0.02584035" mass="1.60424243"
-                                fullinertia="0.00247523 0.00268221 0.00166703 -0.00004992 -0.00009867 0.00021464"/>
+                              <inertial pos="0.00318034 0.00532264 -0.02809655" mass="1.59194395"
+                                fullinertia="0.00256054 0.00257233 0.00156092 0.00002344 -0.00001563 -0.00021608"/>
                               <joint name="left_arm_5" pos="0 0 0" axis="0 1 0" limited="true"
                                 range="-1.74533 2.00713"/>
                               <geom mesh="LINK_19_0_V1.1" material="254,254,255" class="visual"/>
