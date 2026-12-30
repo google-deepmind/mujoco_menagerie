@@ -168,6 +168,19 @@
       <joint joint="right_driver_joint" coef="0.5"/>
       <joint joint="left_driver_joint" coef="0.5"/>
     </fixed>
+    <!--
+      Each tendon length is the tilt of a fingertip relative to the base, which is zero while the fingers move in
+      parallel. The springs therefore do not affect parallel grasps, but bring the fingertips back when contact has
+      folded them inwards. Without them the folded fingertips lock against each other and the gripper stays jammed.
+    -->
+    <fixed name="right_fingertip_tilt" stiffness="1" springlength="0">
+      <joint joint="right_spring_link_joint" coef="1"/>
+      <joint joint="right_follower_joint" coef="1"/>
+    </fixed>
+    <fixed name="left_fingertip_tilt" stiffness="1" springlength="0">
+      <joint joint="left_spring_link_joint" coef="1"/>
+      <joint joint="left_follower_joint" coef="1"/>
+    </fixed>
   </tendon>
 
   <equality>
