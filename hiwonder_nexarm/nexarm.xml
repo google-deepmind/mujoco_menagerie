@@ -109,7 +109,8 @@
             <body name="link4" pos="0.027316 0 -0.14239">
               <inertial pos="0.0279268 -0.0183859 -0.00645634" quat="0.00697166 0.594624 0.0103879 -0.803907"
                 mass="0.0576143" diaginertia="2.12909e-05 1.76546e-05 1.52465e-05"/>
-              <joint name="joint4" class="hx30hm" axis="0 1 0" range="-0.66 1.57"/>
+              <!-- Widened from [-0.66, 1.57] to match bare-arm firmware range (683..3413 ticks) -->
+              <joint name="joint4" class="hx30hm" axis="0 1 0" range="-0.85 3.34"/>
               <geom name="link4_visual" class="visual" mesh="link4" material="matte_charcoal"/>
               <geom name="link4_clevis_col" class="collision" type="box" pos="0.0025 -0.0184 0"
                 size="0.0125 0.0222 0.010"/>
