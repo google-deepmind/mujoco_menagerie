@@ -38,6 +38,12 @@ description](https://github.com/ros-industrial/universal_robot/tree/kinetic-deve
 9. Added home joint configuration as a `keyframe`.
 10. Manually designed collision geometries to be as realistic as the UR10's shape.
 11. Added `scene.xml`, which includes the robot, with a textured ground plane, skybox, and haze.
+12. Updated moving-link `<inertial>` parameters (masses, centers of mass, and inertia tensors) from
+    Universal Robots' [published dynamics
+    table](https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/)
+    and
+    [`Universal_Robots_ROS2_Description`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/d2d53bb3dd80ff343852c01464474fd2aee18453/config/ur10e/physical_parameters.yaml)
+    (`d2d53bb`), transformed into the existing Menagerie link frames.
 
 ### Notes
 
