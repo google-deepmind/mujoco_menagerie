@@ -1,0 +1,172 @@
+<mujoco model="solo12">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option cone="elliptic" impratio="100"/>
+
+  <default>
+    <default class="solo12">
+      <geom friction="0.8" margin="0.001" condim="1"/>
+      <joint axis="0 1 0" armature="0.0003645"/>
+      <motor ctrlrange="-2.7 2.7" forcerange="-2.7 2.7"/>
+      <default class="abduction">
+        <joint axis="1 0 0" range="-0.9 0.9"/>
+      </default>
+      <default class="hip">
+        <joint range="-1.45 1.45"/>
+      </default>
+      <default class="knee">
+        <joint range="-2.8 2.8"/>
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="body"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+        <default class="foot">
+          <geom size="0.0175" priority="1" condim="6" friction="1.0 0.02 0.01"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="body" rgba="0.25 0.25 0.27 1"/>
+    <mesh file="base.obj"/>
+    <mesh file="hip_fl.obj"/>
+    <mesh file="hip_fr.obj"/>
+    <mesh file="hip_hl.obj"/>
+    <mesh file="hip_hr.obj"/>
+    <mesh file="upper_leg_left.obj"/>
+    <mesh file="upper_leg_right.obj"/>
+    <mesh file="lower_leg_left.obj"/>
+    <mesh file="lower_leg_right.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" pos="0 0 0.36" childclass="solo12">
+      <inertial pos="-0.00082966 1.05e-06 -0.0006021" quat="-0.00116679 0.706653 0.00115432 0.707559" mass="1.2512372"
+        diaginertia="0.0160537 0.0138852 0.00266206"/>
+      <freejoint/>
+      <geom mesh="base" class="visual"/>
+      <geom size="0.19 0.05 0.0265" pos="0 0 0.0015" type="box" class="collision"/>
+      <site name="imu" pos="0 0 0"/>
+      <body name="FL_hip" pos="0.2141 0.0875 0">
+        <inertial pos="-0.0940725 -0.00438935 1.384e-05" quat="0.525393 0.524526 0.474075 0.473379" mass="0.14196048"
+          diaginertia="0.000386433 0.0003805 2.42272e-05"/>
+        <joint name="FL_HAA" class="abduction"/>
+        <geom mesh="hip_fl" class="visual"/>
+        <geom size="0.02" fromto="-0.15 0 0 0 0 0" type="capsule" class="collision"/>
+        <body name="FL_upper_leg" pos="-0.0195 0.014 0">
+          <inertial pos="1.53e-05 0.0176764 -0.0783823" quat="0.705254 -0.0412383 0.0411345 0.706558" mass="0.14737324"
+            diaginertia="0.000421743 0.0004154 2.44467e-05"/>
+          <joint name="FL_HFE" class="hip"/>
+          <geom mesh="upper_leg_left" class="visual"/>
+          <geom size="0.02" fromto="0 0.018 0 0 0.018 -0.16" type="capsule" class="collision"/>
+          <body name="FL_lower_leg" pos="0 0.03745 -0.16">
+            <inertial pos="0 0.00776716 -0.0700388" quat="0.707057 -0.00837059 0.00837059 0.707057" mass="0.02318294"
+              diaginertia="8.58474e-05 8.508e-05 1.34264e-06"/>
+            <joint name="FL_KFE" class="knee"/>
+            <geom mesh="lower_leg_left" class="visual"/>
+            <geom size="0.009" fromto="0 0.008 -0.01 0 0.008 -0.145" type="capsule" class="collision"/>
+            <geom name="FL_foot" pos="0 0.009 -0.16" class="foot"/>
+            <site name="FL_foot" pos="0 0.009 -0.16"/>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.2141 -0.0875 0">
+        <inertial pos="-0.0940725 0.00438935 -1.384e-05" quat="0.474075 0.473379 0.525393 0.524526" mass="0.14196048"
+          diaginertia="0.000386433 0.0003805 2.42272e-05"/>
+        <joint name="FR_HAA" class="abduction"/>
+        <geom mesh="hip_fr" class="visual"/>
+        <geom size="0.02" fromto="-0.15 0 0 0 0 0" type="capsule" class="collision"/>
+        <body name="FR_upper_leg" pos="-0.0195 -0.014 0">
+          <inertial pos="-1.53e-05 -0.0176764 -0.0783823" quat="0.705254 0.0412383 -0.0411345 0.706558"
+            mass="0.14737324" diaginertia="0.000421743 0.0004154 2.44467e-05"/>
+          <joint name="FR_HFE" class="hip"/>
+          <geom mesh="upper_leg_right" class="visual"/>
+          <geom size="0.02" fromto="0 -0.018 0 0 -0.018 -0.16" type="capsule" class="collision"/>
+          <body name="FR_lower_leg" pos="0 -0.03745 -0.16">
+            <inertial pos="0 -0.00776716 -0.0700388" quat="0.707057 0.00837059 -0.00837059 0.707057" mass="0.02318294"
+              diaginertia="8.58474e-05 8.508e-05 1.34264e-06"/>
+            <joint name="FR_KFE" class="knee"/>
+            <geom mesh="lower_leg_right" class="visual"/>
+            <geom size="0.009" fromto="0 -0.008 -0.01 0 -0.008 -0.145" type="capsule" class="collision"/>
+            <geom name="FR_foot" pos="0 -0.009 -0.16" class="foot"/>
+            <site name="FR_foot" pos="0 -0.009 -0.16"/>
+          </body>
+        </body>
+      </body>
+      <body name="HL_hip" pos="-0.2141 0.0875 0">
+        <inertial pos="0.0940725 -0.00438935 -1.384e-05" quat="0.473379 0.474075 0.524526 0.525393" mass="0.14196048"
+          diaginertia="0.000386433 0.0003805 2.42272e-05"/>
+        <joint name="HL_HAA" class="abduction"/>
+        <geom mesh="hip_hl" class="visual"/>
+        <geom size="0.02" fromto="0.15 0 0 0 0 0" type="capsule" class="collision"/>
+        <body name="HL_upper_leg" pos="0.0195 0.014 0">
+          <inertial pos="1.53e-05 0.0176764 -0.0783823" quat="0.705254 -0.0412383 0.0411345 0.706558" mass="0.14737324"
+            diaginertia="0.000421743 0.0004154 2.44467e-05"/>
+          <joint name="HL_HFE" class="hip"/>
+          <geom mesh="upper_leg_left" class="visual"/>
+          <geom size="0.02" fromto="0 0.018 0 0 0.018 -0.16" type="capsule" class="collision"/>
+          <body name="HL_lower_leg" pos="0 0.03745 -0.16">
+            <inertial pos="0 0.00776716 -0.0700388" quat="0.707057 -0.00837059 0.00837059 0.707057" mass="0.02318294"
+              diaginertia="8.58474e-05 8.508e-05 1.34264e-06"/>
+            <joint name="HL_KFE" class="knee"/>
+            <geom mesh="lower_leg_left" class="visual"/>
+            <geom size="0.009" fromto="0 0.008 -0.01 0 0.008 -0.145" type="capsule" class="collision"/>
+            <geom name="HL_foot" pos="0 0.009 -0.16" class="foot"/>
+            <site name="HL_foot" pos="0 0.009 -0.16"/>
+          </body>
+        </body>
+      </body>
+      <body name="HR_hip" pos="-0.2141 -0.0875 0">
+        <inertial pos="0.0940725 0.00438935 1.384e-05" quat="0.524526 0.525393 0.473379 0.474075" mass="0.14196048"
+          diaginertia="0.000386433 0.0003805 2.42272e-05"/>
+        <joint name="HR_HAA" class="abduction"/>
+        <geom mesh="hip_hr" class="visual"/>
+        <geom size="0.02" fromto="0.15 0 0 0 0 0" type="capsule" class="collision"/>
+        <body name="HR_upper_leg" pos="0.0195 -0.014 0">
+          <inertial pos="-1.53e-05 -0.0176764 -0.0783823" quat="0.705254 0.0412383 -0.0411345 0.706558"
+            mass="0.14737324" diaginertia="0.000421743 0.0004154 2.44467e-05"/>
+          <joint name="HR_HFE" class="hip"/>
+          <geom mesh="upper_leg_right" class="visual"/>
+          <geom size="0.02" fromto="0 -0.018 0 0 -0.018 -0.16" type="capsule" class="collision"/>
+          <body name="HR_lower_leg" pos="0 -0.03745 -0.16">
+            <inertial pos="0 -0.00776716 -0.0700388" quat="0.707057 0.00837059 -0.00837059 0.707057" mass="0.02318294"
+              diaginertia="8.58474e-05 8.508e-05 1.34264e-06"/>
+            <joint name="HR_KFE" class="knee"/>
+            <geom mesh="lower_leg_right" class="visual"/>
+            <geom size="0.009" fromto="0 -0.008 -0.01 0 -0.008 -0.145" type="capsule" class="collision"/>
+            <geom name="HR_foot" pos="0 -0.009 -0.16" class="foot"/>
+            <site name="HR_foot" pos="0 -0.009 -0.16"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor class="abduction" name="FL_HAA" joint="FL_HAA"/>
+    <motor class="hip" name="FL_HFE" joint="FL_HFE"/>
+    <motor class="knee" name="FL_KFE" joint="FL_KFE"/>
+    <motor class="abduction" name="FR_HAA" joint="FR_HAA"/>
+    <motor class="hip" name="FR_HFE" joint="FR_HFE"/>
+    <motor class="knee" name="FR_KFE" joint="FR_KFE"/>
+    <motor class="abduction" name="HL_HAA" joint="HL_HAA"/>
+    <motor class="hip" name="HL_HFE" joint="HL_HFE"/>
+    <motor class="knee" name="HL_KFE" joint="HL_KFE"/>
+    <motor class="abduction" name="HR_HAA" joint="HR_HAA"/>
+    <motor class="hip" name="HR_HFE" joint="HR_HFE"/>
+    <motor class="knee" name="HR_KFE" joint="HR_KFE"/>
+  </actuator>
+
+  <sensor>
+    <gyro site="imu" name="gyro"/>
+    <accelerometer site="imu" name="accelerometer"/>
+    <framequat objtype="site" objname="imu" name="orientation"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0.235 1 0 0 0 0.1 0.8 -1.6 -0.1 0.8 -1.6 0.1 -0.8 1.6 -0.1 -0.8 1.6"/>
+  </keyframe>
+</mujoco>
