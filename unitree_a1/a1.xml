@@ -111,7 +111,6 @@
         <joint class="abduction" name="FL_hip_joint"/>
         <geom class="visual" mesh="hip"/>
         <geom class="hip_left"/>
-        <geom class="collision" size="0.04 0.04" pos="0 0.055 0" quat="1 1 0 0" type="cylinder"/>
         <body name="FL_thigh" pos="0 0.08505 0">
           <inertial mass="1.013" pos="-0.003237 -0.022327 -0.027326" quat="0.999125 0.00256393 -0.0409531 0.00806091"
             diaginertia="0.00555739 0.00513936 0.00133944"/>
