@@ -167,7 +167,7 @@
             <geom material="gray10" mesh="arm_right_2"/>
             <body name="arm_right_3_link" pos="0.0895 0 -0.0015" quat="0.5 -0.5 -0.5 0.5">
               <inertial pos="0.007418 -0.004361 -0.134194" mass="1.8" diaginertia="0.0200771 0.0196154 0.00264853"/>
-              <joint name="arm_right_3_joint" range="-3.53429 1.5708" damping="40"/>
+              <joint name="arm_right_3_joint" range="-0.785398 3.92699" damping="40"/>
               <geom material="gray10" mesh="arm_right_3"/>
               <body name="arm_right_4_link" pos="-0.02 -0.027 -0.222" quat="0.5 -0.5 -0.5 -0.5">
                 <inertial pos="-0.095658 0.014666 0.018133" mass="1.4327" diaginertia="0.002040 0.008424 0.008686"/>
