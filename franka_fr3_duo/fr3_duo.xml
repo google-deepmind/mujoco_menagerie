@@ -1,6 +1,8 @@
 <mujoco model="fr3_duo">
   <compiler angle="radian" meshdir="assets"/>
 
+  <option integrator="implicitfast"/>
+
   <default>
     <default class="fr3_duo">
       <!-- Overwritten in joints 5, 6, and 7. -->
