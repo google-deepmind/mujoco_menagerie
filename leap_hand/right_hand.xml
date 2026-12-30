@@ -64,12 +64,12 @@
       <position ctrlrange="-0.349 2.094"/>
     </default>
     <default class="thumb_axl">
-      <joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.349 2.094"/>
-      <position ctrlrange="-0.349 2.094"/>
-    </default>
-    <default class="thumb_mcp">
       <joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.47 2.443"/>
       <position ctrlrange="-0.47 2.443"/>
+    </default>
+    <default class="thumb_mcp">
+      <joint pos="0 0 0" axis="0 0 -1" limited="true" range="-1.2 1.9"/>
+      <position ctrlrange="-1.2 1.9"/>
     </default>
     <default class="thumb_ipl">
       <joint pos="0 0 0" axis="0 0 -1" limited="true" range="-1.34 1.88"/>
