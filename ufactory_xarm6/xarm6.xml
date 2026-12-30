@@ -1,0 +1,107 @@
+<mujoco model="xarm6">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option integrator="implicitfast"/>
+
+  <default>
+    <default class="xarm6">
+      <joint axis="0 0 1" damping="1" frictionloss="1" armature="0.1"/>
+      <position inheritrange="1" dampratio="1"/>
+      <default class="size1">
+        <position kp="1500" forcerange="-163.2 163.2"/>
+      </default>
+      <default class="size2">
+        <position kp="1000" forcerange="-81.6 81.6"/>
+      </default>
+      <default class="size3">
+        <position kp="500" forcerange="-30.6 30.6"/>
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="white"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" mass="0" density="0"/>
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="white" rgba="1 1 1 1"/>
+    <material name="silver" rgba="0.753 0.753 0.753 1"/>
+
+    <mesh file="link_base.stl"/>
+    <mesh file="link1.stl"/>
+    <mesh file="link2.stl"/>
+    <mesh file="link3.stl"/>
+    <mesh file="link4.stl"/>
+    <mesh file="link5.stl"/>
+    <mesh file="link6.stl"/>
+    <mesh file="end_tool.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="link_base" childclass="xarm6">
+      <inertial pos="0 0 0.09103" quat="0.981065 0.000747228 -0.0021866 -0.193666" mass="2.7"
+        diaginertia="0.00495024 0.00494031 0.00221894"/>
+      <geom class="visual" mesh="link_base"/>
+      <geom class="collision" mesh="link_base"/>
+      <body name="link1" pos="0 0 0.267" gravcomp="1">
+        <inertial pos="0.00022 0.02951 -0.0124" quat="0.976139 -0.216079 -0.00387305 -0.0211673" mass="2.3814"
+          diaginertia="0.00585697 0.00544434 0.00312315"/>
+        <joint name="joint1" range="-6.28319 6.28319"/>
+        <geom class="visual" mesh="link1"/>
+        <geom class="collision" mesh="link1"/>
+        <body name="link2" quat="0.707105 -0.707108 0 0" gravcomp="1">
+          <inertial pos="0.03881 -0.22783 0.03496" quat="0.635305 0.753023 0.170976 -0.010531" mass="2.2675"
+            diaginertia="0.0294477 0.0281783 0.00383449"/>
+          <joint name="joint2" range="-2.059 2.0944"/>
+          <geom class="visual" mesh="link2"/>
+          <geom class="collision" mesh="link2"/>
+          <body name="link3" pos="0.0535 -0.2845 0" gravcomp="1">
+            <inertial pos="0.07041 0.11631 0.0107" quat="0.845838 0.425539 -0.293179 0.132369" mass="1.875"
+              diaginertia="0.00714132 0.00699471 0.00196753"/>
+            <joint name="joint3" range="-3.927 0.19198"/>
+            <geom class="visual" mesh="link3"/>
+            <geom class="collision" mesh="link3"/>
+            <body name="link4" pos="0.0775 0.3425 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
+              <inertial pos="-0.00018 0.01798 -0.02291" quat="0.99929 -0.0369702 0.00179429 -0.00701173" mass="1.3192"
+                diaginertia="0.00489614 0.00447403 0.00132609"/>
+              <joint name="joint4" range="-6.28319 6.28319"/>
+              <geom class="visual" mesh="link4"/>
+              <geom class="collision" mesh="link4"/>
+              <body name="link5" quat="0.707105 0.707108 0 0" gravcomp="1">
+                <inertial pos="0.0651 0.03096 0.00315" quat="-0.223008 0.771309 0.16027 0.574163" mass="1.33854"
+                  diaginertia="0.00241824 0.00213367 0.00108731"/>
+                <joint name="joint5" range="-1.69297 3.14159"/>
+                <geom class="visual" mesh="link5"/>
+                <geom class="collision" mesh="link5"/>
+                <body name="link6" pos="0.076 0.097 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                  <inertial pos="0 -0.00677 -0.01098" quat="0.487612 0.512088 -0.512088 0.487612" mass="0.17"
+                    diaginertia="0.000132176 9.3e-05 5.85236e-05"/>
+                  <joint name="joint6" range="-6.28319 6.28319"/>
+                  <geom class="visual" mesh="link6" material="silver"/>
+                  <geom class="collision" mesh="end_tool"/>
+                  <site name="attachment_site"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="joint1" joint="joint1" class="size1"/>
+    <position name="joint2" joint="joint2" class="size1"/>
+    <position name="joint3" joint="joint3" class="size2"/>
+    <position name="joint4" joint="joint4" class="size2"/>
+    <position name="joint5" joint="joint5" class="size3"/>
+    <position name="joint6" joint="joint6" class="size3"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0 -1.5708 0 1.5708 0" ctrl="0 0 -1.5708 0 1.5708 0"/>
+  </keyframe>
+</mujoco>
