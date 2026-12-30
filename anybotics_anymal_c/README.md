@@ -34,7 +34,12 @@ description](https://github.com/ANYbotics/anymal_c_simple_description).
    [URDF](https://github.com/ANYbotics/anymal_b_simple_description/blob/master/urdf/anymal.urdf)'s
    `<robot>` clause in order to preserve visual geometries.
 4. Loaded the URDF into MuJoCo and saved a corresponding MJCF.
-5. Added a `<freejoint/>` to the base, and a tracking light.
+5. Added a `<freejoint/>` to the base, and a tracking light. By default,
+   MuJoCo merges the root link of a URDF into the world and drops its inertia, so
+   the `<inertial>` of the base was compiled from the [ANYmal C
+   URDF](https://github.com/ANYbotics/anymal_c_simple_description/blob/87b68511622f0f17e78d9ddca7d862f150a93fb4/urdf/anymal.urdf)
+   with a floating joint added above `base`, `balanceinertia="true"` and
+   `boundinertia="1e-9"`. It includes all links that are fixed to `base`.
 6. Manually edited the MJCF to extract common properties into the `<default>` section.
 7. Added `<exclude>` clauses to prevent collisions between the base and the thighs.
 8. Added position-controlled actuators, roughly corresponding to the motor spec

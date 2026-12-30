@@ -104,8 +104,8 @@
     <body name="base" pos="0 0 0.62" quat="0 0 0 1" childclass="anymal_c">
       <camera name="track" pos="0 -2.5 0" xyaxes="1 0 0 0 1 5" mode="trackcom"/>
       <freejoint/>
-      <inertial mass="19.2035" pos="0.0025 0 0.0502071" quat="0.5 0.5 0.5 0.5"
-        diaginertia="0.639559 0.624031 0.217374"/>
+      <inertial mass="26.3732" pos="-0.0177939 -0.00017817 0.00850434" quat="-0.00372392 0.719574 -0.00764624 0.694363"
+        diaginertia="1.8379 1.78413 0.213543"/>
       <geom mesh="base_0" material="green" class="visual"/>
       <geom mesh="base_1" material="yellow" class="visual"/>
       <geom mesh="base_2" material="red" class="visual"/>
