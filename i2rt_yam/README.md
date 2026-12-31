@@ -38,6 +38,7 @@ Robotics](https://i2rt.com/):
 6. Add frictionloss (not identified).
 7. Added armature based on reflected inertia values provided by the manufacturer.
 8. Switched to implicitfast and used position actuators with kp/kv semantics.
+9. Updated the `joint1`, `joint3` and `joint4` ranges to those of I2RT's `yam.urdf` at tag `v1.3.6` (commit `120c3c81400171174604e503943f8d1ebc891058`).
 
 ## `linear_4310` gripper and wrist camera variant (`yam_linear_4310.xml`)
 
