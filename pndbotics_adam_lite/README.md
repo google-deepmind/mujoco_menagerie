@@ -14,7 +14,7 @@ This package contains a simplified robot description (MJCF) of the
 ## URDF → MJCF derivation steps
 
 1. Converted the DAE [mesh
-   files](https://github.com/RethinkRobotics/sawyer_robot/tree/master/sawyer_description/meshes)
+   files](https://github.com/pndbotics/pnd_models/tree/main/adam_lite/meshes)
    to OBJ format using [Maya](https://www.autodesk.com/sg/products/maya/overview?term=1-YEAR&tab=subscription).
 2. Processed `.obj` files with [`obj2mjcf`](https://github.com/kevinzakka/obj2mjcf).
 3. Added `<mujoco> <compiler discardvisual="false"/> </mujoco>` to the
