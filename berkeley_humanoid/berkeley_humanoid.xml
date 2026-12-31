@@ -14,8 +14,8 @@
         <position kp="15" kv="1.5" forcerange="-30 30"/>
       </default>
       <default class="kfe">
-        <joint armature="0.0056" frictionloss="1.0" range="0 2.0944"/>
-        <position kp="1" kv=".1" forcerange="-30 30"/>
+        <joint armature="0.01215" frictionloss="0.8" range="0 2.0944"/>
+        <position kp="15" kv="1.5" forcerange="-30 30"/>
       </default>
       <default class="ffe">
         <joint armature="0.0056" frictionloss="1.0" range="-0.523599 0.698132"/>
