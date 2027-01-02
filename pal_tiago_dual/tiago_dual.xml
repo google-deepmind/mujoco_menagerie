@@ -119,17 +119,18 @@
                 <joint name="arm_left_4_joint" range="-0.392699 2.35619" damping="40"/>
                 <geom material="gray10" mesh="arm_left_4"/>
                 <body name="arm_left_5_link" pos="0.162 -0.02 -0.027" quat="1 0 -1 0">
-                  <inertial pos="0.001078 -0.000151 0.077173" mass="1.65582" diaginertia="0.00614362 0.00564 0.001797"/>
+                  <inertial pos="0.001078 -0.000151 0.077173" mass="0.935914"
+                    diaginertia="0.00103619 0.000794527 0.000439824"/>
                   <joint name="arm_left_5_joint" range="-2.0944 2.0944" damping="1"/>
                   <geom material="mercury" mesh="arm_left_5"/>
                   <body name="arm_left_6_link" pos="0 0 -0.15" quat="0.5 -0.5 -0.5 -0.5">
-                    <inertial pos="-0.000153 -0.003122 0.000183" mass="0.370063"
-                      diaginertia="0.000215 0.000174828 0.000169172"/>
+                    <inertial pos="-0.000153 -0.003122 0.000183" mass="0.302758"
+                      diaginertia="3.85419e-05 3.33205e-05 3.29226e-05"/>
                     <joint name="arm_left_6_joint" range="-1.41372 1.41372" damping="1"/>
                     <geom material="mercury" mesh="arm_left_6"/>
                     <body name="arm_left_7_link" quat="0.5 0.5 0.5 0.5">
-                      <inertial pos="0.000156301 0.000155213 -0.07437" mass="1.13701"
-                        diaginertia="0.00313273 0.00277743 0.000778245"/>
+                      <inertial pos="0.000175894 0.000176395 -0.0832861" mass="1.00276"
+                        diaginertia="0.0023271 0.0020007 0.000746434"/>
                       <joint name="arm_left_7_joint" range="-2.0944 2.0944" damping="1"/>
                       <geom size="0.005 0.0025" pos="0 0 -0.047" quat="0 -1 1 0" type="cylinder" material="mercury"/>
                       <geom size="0.0225 0.00785" pos="0 0 -0.05385" quat="0 0 1 0" type="cylinder" material="mercury"/>
