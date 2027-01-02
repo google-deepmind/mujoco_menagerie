@@ -16,6 +16,7 @@ Built by the Google DeepMind team with contributions from the open-source commun
 
 ## Community Contributors
 
+- [Aaron Tran](https://github.com/aarontran321)
 - [Adil Dostmohamed](https://github.com/adildostmohamed)
 - [Albert Li](https://github.com/alberthli)
 - [Alper Ahmetoglu](https://github.com/alper111)
